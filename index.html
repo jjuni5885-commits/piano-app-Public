@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>피아노 따라치기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16181D">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +93,26 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .ytbtn{padding:11px 0;border-radius:10px;background:var(--soft);font-weight:700;font-size:14px;width:100%}
 .ytbtn.on{background:#FDE7E7}
 .box a{color:var(--r);font-weight:700;word-break:break-all}
+.hero{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:22px 20px;margin-bottom:22px}
+.hero h1{font-size:26px;margin:0 0 14px}
+.hero .ytin input{font-size:18px;padding:15px 16px}
+.hero .ytin button{padding:15px 22px;font-size:18px}
+.hero .seg{margin-top:10px;display:inline-flex}
+.hero .big2{margin-top:14px}
+.guide{margin-top:14px;font-size:15px;line-height:1.7;background:var(--soft);border-radius:14px;padding:14px 16px}
+.guide b{font-weight:900}
+.guide ol{margin:6px 0 8px;padding-left:20px}
+.guide .big{margin-top:12px;text-align:center;text-decoration:none}
+h2.sec{font-size:20px;font-weight:900;margin:6px 0 12px}
+#recent{margin-bottom:22px}
+.vcard h3{font-size:16px}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ritem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.ritem>.vrow{background:none;padding:0}
+.ract{display:flex;gap:6px;margin-top:8px}
+.ract button{flex:1;padding:9px 0;border-radius:8px;background:var(--soft);font-weight:700;font-size:13px}
+.setbox{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.setbox p{margin:6px 0}
 .finder{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:16px}
 .finder>b{font-size:19px;display:block;margin-bottom:4px}
 .finder>p{margin:0 0 12px;font-size:14px;line-height:1.6}
@@ -114,15 +138,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 
 <section id="home" class="screen on">
   <div class="wrap">
-    <h1>피아노 따라치기</h1>
-    <p class="lead">위에서 내려오는 블록이 건반에 닿을 때, 같은 건반을 누르면 됩니다.<br>틀려도 괜찮아요. 맞는 건반을 누를 때까지 기다려 줍니다.</p>
+    <div class="hero">
+      <h1>어떤 곡을 치고 싶으세요?</h1>
+      <div class="ytin"><input id="fq" placeholder="예: 아이유 밤편지" enterkeyhint="search" autocomplete="off"><button id="fgo">찾기</button></div>
+      <div class="seg" id="flv"><button data-v="1" class="on">쉬움</button><button data-v="2">보통</button><button data-v="3">어려움</button></div>
+      <div id="fres"></div>
+      <button class="big2" id="inst" style="display:none">홈 화면에 앱으로 설치하기</button>
+    </div>
+    <div id="recent"></div>
+    <h2 class="sec">기초 연습곡</h2>
     <div class="tabs" id="tabs">
       <button class="tab" data-t="1">1단계<small>한 손으로</small></button>
       <button class="tab" data-t="2">2단계<small>양손 시작</small></button>
       <button class="tab" data-t="3">3단계<small>진짜 피아노곡</small></button>
-      <button class="tab" data-t="my">내 곡<small>MIDI 불러오기</small></button>
+      <button class="tab" data-t="my">MIDI 곡<small>채점 연습</small></button>
     </div>
     <div id="list"></div>
+    <details class="keybox setbox"><summary>설정: 추천 영상 자동 선택 (<span id="keyst">꺼짐</span>)</summary>
+      <p>켜면 찾기를 눌렀을 때 유튜브를 거치지 않고 앱이 가장 좋은 영상을 골라 바로 시작합니다. 안 켜도 모든 기능을 쓸 수 있습니다.</p>
+      <ol><li>console.cloud.google.com 에 구글 계정으로 로그인하고 새 프로젝트를 만듭니다.</li>
+      <li>"API 및 서비스"의 "라이브러리"에서 YouTube Data API v3를 찾아 "사용"을 누릅니다.</li>
+      <li>"사용자 인증 정보"에서 "사용자 인증 정보 만들기", "API 키"를 누르고 나온 키를 복사합니다.</li>
+      <li>아래 칸에 붙여 넣고 저장합니다. 키는 이 기기에만 저장되고 무료입니다.</li></ol>
+      <div class="ytin"><input id="fkey" placeholder="API 키 붙여넣기"><button id="fkeysave">저장</button></div>
+    </details>
   </div>
   <input type="file" id="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
 </section>
@@ -279,8 +318,7 @@ function renderHome(){
 }
 function renderMy(){
   const L=$('list');
-  let h=finderHtml()+`<button class="drop" id="pick"><b>＋ MIDI 파일 불러오기</b><span>가요, 팝 피아노 MIDI 파일(.mid)을 고르면<br>1단계, 2단계, 3단계 버전을 자동으로 만들어 줍니다.</span></button><div class="grid">`;
-  h+=vidCards();
+  let h=`<button class="drop" id="pick"><b>＋ MIDI 파일 불러오기</b><span>MIDI 파일(.mid)을 고르면 쉬운 버전부터<br>3단계로 나눠 줍니다.</span></button><div class="grid">`;
   DB.my.forEach(s=>{
     const b=k=>DB.best['my_'+s.id+'_'+k]||0;
     h+=`<div class="card"><div class="top"><div class="num">♪</div><h3>${esc(s.title)}</h3></div><p>1단계 멜로디만 (반주 자동)<br>2단계 멜로디와 왼손 베이스<br>3단계 원곡 그대로</p><div class="lvbtns">${[1,2,3].map(k=>`<button data-my="${s.id}" data-lv="${k}">${k}단계<em>${'★'.repeat(b(k))||'&nbsp;'}</em></button>`).join('')}</div>
@@ -288,13 +326,10 @@ function renderMy(){
       <div class="ytin" id="yti_${s.id}" style="display:none"><input placeholder="유튜브 주소 붙여넣기" value="${s.yt?'https://youtu.be/'+s.yt:''}"><button data-ytauto="${s.id}" style="background:var(--soft);color:var(--ink)">자동 찾기</button><button data-ytsave="${s.id}">저장</button></div>
       <button class="del" data-del="${s.id}">삭제</button></div>`;
   });
-  h+=`</div><div class="howto"><b>무료로 고품질 MIDI 만드는 법</b><br>
-  1. 유튜브에서 부르고 싶은 곡의 <b>피아노 커버</b> 영상(피아노 소리만 나오는 것)을 고릅니다.<br>
-  2. 그 연주의 음원 파일을 PC의 무료 프로그램 <b>Melodfy</b>(github.com/HemantKArya/Melodfy)에 넣으면 MIDI가 나옵니다. 피아노 채보 정확도가 가장 높은 바이트댄스 AI 모델을 쓰고, 횟수 제한이 없습니다.<br>
-  3. 만든 MIDI를 위 버튼으로 불러오고, 카드의 "유튜브 영상 연결"에 <b>같은 영상 주소</b>를 넣으면 영상 반주에 맞춰 블록이 내려옵니다.<br>
-  같은 영상 소리로 만든 MIDI라서 싱크가 거의 맞고, 조금 어긋나면 연주 화면의 싱크 버튼으로 0.1초씩 맞추면 됩니다.<br><br>
-  <b>악보 사이트 MIDI</b><br>뮤즈스코어(musescore.com) 같은 곳에서 사람이 만든 MIDI를 받아도 됩니다. 이 경우 유튜브 영상과 템포가 달라 싱크는 맞지 않으니 앱 소리로 연습하세요.</div>`;
-  L.innerHTML=h;bindFinder();
+  h+=`</div><details class="keybox setbox"><summary>MIDI 파일은 어떻게 구하나요?</summary>
+  <p>MIDI가 있으면 떨어지는 블록으로 채점까지 하며 연습할 수 있습니다. 없어도 첫 화면 검색으로 영상 연습은 됩니다.</p>
+  <p>악보 사이트(musescore.com)에서 곡을 찾아 MIDI로 받거나, PC 무료 프로그램 Melodfy에 피아노 연주 음원을 넣으면 MIDI가 만들어집니다.</p></details>`;
+  L.innerHTML=h;bindMyAuto();
   $('pick').onclick=()=>$('file').click();
   L.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>{const box=$('yti_'+b.dataset.yt);box.style.display=box.style.display==='none'?'flex':'none';});
   L.querySelectorAll('[data-ytsave]').forEach(b=>b.onclick=()=>{
@@ -310,36 +345,16 @@ function renderMy(){
   });
 }
 
-/* ---------- 제목으로 영상 자동 찾기 ---------- */
+/* ---------- 제목으로 영상 찾기 (첫 화면) ---------- */
 DB.vids=DB.vids||[];DB.sc=DB.sc||{};
-let fLv=1,fLast=null;
+let fLv=1;
 const LV_Q={1:q=>`${q} 쉬운 피아노 easy piano tutorial`,2:q=>`${q} piano tutorial`,3:q=>`${q} piano cover`};
 const LV_NAME={1:'쉬움',2:'보통',3:'어려움'};
-function finderHtml(){
-  return `<div class="finder"><b>제목만 넣으면 연습 영상을 찾아 줍니다</b>
-  <p>가수와 노래 제목을 넣으면 유튜브에서 피아노 연습 영상을 찾아 가장 좋은 것을 골라 바로 연습할 수 있게 넣어 둡니다.</p>
-  <div class="ytin"><input id="fq" placeholder="예: 아이유 밤편지" enterkeyhint="search"><button id="fgo">찾기</button></div>
-  <div class="seg" id="flv">${[1,2,3].map(k=>`<button data-v="${k}" class="${k===fLv?'on':''}">${LV_NAME[k]}</button>`).join('')}</div>
-  <div class="vres" id="fres"></div>
-  <details class="keybox" id="kbx"${DB.ytKey?'':' open'}><summary>${DB.ytKey?'유튜브 검색 키 설정됨 (바꾸기)':'처음 한 번: 유튜브 검색 키 넣기'}</summary>
-  <ol><li>console.cloud.google.com 에 구글 계정으로 로그인하고 새 프로젝트를 만듭니다.</li>
-  <li>"API 및 서비스"의 "라이브러리"에서 YouTube Data API v3를 찾아 "사용"을 누릅니다.</li>
-  <li>"사용자 인증 정보"에서 "사용자 인증 정보 만들기", "API 키"를 누르고 나온 키를 복사합니다.</li>
-  <li>아래 칸에 붙여 넣고 저장합니다. 키는 이 기기에만 저장되고, 하루 100번까지 무료로 검색됩니다.</li></ol>
-  <div class="ytin"><input id="fkey" placeholder="API 키 붙여넣기" value="${esc(DB.ytKey||'')}"><button id="fkeysave">저장</button></div></details></div>`;
-}
-function vidCards(){
-  return DB.vids.map(v=>`<div class="card vcard"><img src="https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg" alt=""><div class="top"><div class="num">▶</div><h3>${esc(v.title)}</h3></div>
-    <div class="chips"><span class="chip r">영상 연습</span><span class="chip">${LV_NAME[v.lv]}</span>${v.vt?`<span class="chip">${esc(v.vt.slice(0,22))}</span>`:''}</div>
-    <button class="big" data-vplay="${v.id}" style="padding:13px">바로 연습</button>
-    <button class="ytbtn" data-valt="${v.id}">다른 영상 고르기</button><div class="vres" id="valt_${v.id}" style="display:none">${(v.alts||[]).map(a=>vrow(a,a.id===v.yt,`data-vpick="${v.id}" data-id="${a.id}"`)).join('')}</div>
-    <button class="del" data-vdel="${v.id}">삭제</button></div>`).join('');
-}
 const fmtDur=d=>`${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`;
 const fmtViews=n=>n>=1e8?Math.round(n/1e8)+'억회':n>=1e4?Math.round(n/1e4)+'만회':n+'회';
-function vrow(a,best,attr){return `<button class="vrow${best?' best':''}" ${attr}><img src="https://i.ytimg.com/vi/${a.id}/mqdefault.jpg" alt=""><div>${best?'<span class="tag">추천</span>':''}<div class="vt">${esc(a.title)}</div><div class="vm">${esc(a.ch)}, ${fmtDur(a.dur)}, 조회수 ${fmtViews(a.views)}</div></div></button>`;}
+function vrow(a,best,attr){return `<button class="vrow${best?' best':''}" ${attr}><img src="https://i.ytimg.com/vi/${a.id}/mqdefault.jpg" alt=""><div>${best?'<span class="tag">지금 영상</span>':''}<div class="vt">${esc(a.title)}</div><div class="vm">${esc(a.ch)}, ${fmtDur(a.dur)}, 조회수 ${fmtViews(a.views)}</div></div></button>`;}
 function isoSec(p){const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(p||'');return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0;}
-const API_ERR={keyInvalid:'검색 키가 올바르지 않아요. 다시 복사해 넣어 주세요',quotaExceeded:'오늘 무료 검색 100번을 다 썼어요. 내일 다시 해 주세요',accessNotConfigured:'구글 클라우드에서 YouTube Data API v3 "사용"을 눌러 주세요',ipRefererBlocked:'키의 웹사이트 제한 설정을 확인해 주세요',forbidden:'검색이 거부됐어요. 키 설정을 확인해 주세요'};
+const API_ERR={keyInvalid:'키가 올바르지 않아요. 다시 복사해 넣어 주세요',quotaExceeded:'오늘 자동 선택 횟수를 다 썼어요. 유튜브에서 직접 골라 주세요',accessNotConfigured:'구글 클라우드에서 YouTube Data API v3 "사용"을 눌러 주세요',ipRefererBlocked:'키의 웹사이트 제한 설정을 확인해 주세요',forbidden:'검색이 거부됐어요. 키 설정을 확인해 주세요'};
 async function ytApi(path,params){
   const u='https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...params,key:DB.ytKey});
   const r=await fetch(u);const j=await r.json();
@@ -347,80 +362,105 @@ async function ytApi(path,params){
   return j;
 }
 function scoreVid(v,q,lv){
-  const t=(v.title+' '+v.ch).toLowerCase();let s=0,why=[],bad=false;
+  const t=(v.title+' '+v.ch).toLowerCase();let s=0,bad=false;
   const words=q.toLowerCase().split(/\s+/).filter(w=>w.length>1);
   const hit=words.filter(w=>t.includes(w)).length;s+=words.length?hit/words.length*8:0;
   if(/piano|피아노/.test(t))s+=3;else{s-=8;bad=true;}
-  if(/tutorial|튜토리얼|synthesia|신시아|배우기|레슨|lesson|따라/.test(t)){s+=lv<3?5:1;why.push('따라치기 영상');}
-  if(/easy|쉬운|쉽게|beginner|초보|초급|slow|느리게|입문/.test(t)){s+=lv===1?5:lv===2?1:-2;if(lv===1)why.push('쉬운 편곡');}
+  if(/tutorial|튜토리얼|synthesia|신시아|배우기|레슨|lesson|따라/.test(t))s+=lv<3?5:1;
+  if(/easy|쉬운|쉽게|beginner|초보|초급|slow|느리게|입문/.test(t))s+=lv===1?5:lv===2?1:-2;
   if(/sheet|악보|cover|커버/.test(t))s+=lv===3?2:.5;
   if(/karaoke|노래방|(^|[^a-z])mr([^a-z]|$)|inst\b|instrumental|reaction|리액션|라이브|\blive\b|1 ?hour|1시간|playlist|모음|연속/.test(t)){s-=8;bad=true;}
   s+=Math.log10(v.views+10)*1.3;
   if(v.dur<60||v.dur>720){s-=10;bad=true;}else if(v.dur>=120&&v.dur<=420)s+=1;
-  if(v.views>=1e5)why.push('조회수 '+fmtViews(v.views));
-  return {s,why,bad};
+  return {s,bad};
 }
 async function findVideos(q,lv){
-  const query=LV_Q[lv](q),ck=lv+'|'+q.toLowerCase();
-  const c=DB.sc[ck];if(c&&Date.now()-c.t<7*864e5)return c.items;
-  const sr=await ytApi('search',{part:'snippet',type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:'20',regionCode:'KR',q:query});
-  const ids=(sr.items||[]).map(i=>i.id.videoId).filter(Boolean);
-  if(!ids.length)return [];
+  const ck=lv+'|'+q.toLowerCase(),c=DB.sc[ck];if(c&&Date.now()-c.t<7*864e5)return c.items;
+  const sr=await ytApi('search',{part:'snippet',type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:'20',regionCode:'KR',q:LV_Q[lv](q)});
+  const ids=(sr.items||[]).map(i=>i.id.videoId).filter(Boolean);if(!ids.length)return [];
   const vr=await ytApi('videos',{part:'snippet,contentDetails,statistics,status',id:ids.join(',')});
   let items=(vr.items||[]).filter(v=>v.status&&v.status.embeddable!==false).map(v=>({id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,dur:isoSec(v.contentDetails.duration),views:+(v.statistics.viewCount||0)}));
-  items.forEach(v=>{const r=scoreVid(v,q,lv);v.sc=r.s;v.why=r.why;v.bad=r.bad;});
+  items.forEach(v=>{const r=scoreVid(v,q,lv);v.sc=r.s;v.bad=r.bad;});
   if(items.some(v=>!v.bad))items=items.filter(v=>!v.bad);
   items=items.sort((a,b)=>b.sc-a.sc).slice(0,5);
   DB.sc[ck]={t:Date.now(),items};
-  const keys=Object.keys(DB.sc);if(keys.length>60)keys.sort((a,b)=>DB.sc[a].t-DB.sc[b].t).slice(0,keys.length-60).forEach(k=>delete DB.sc[k]);
+  const ks=Object.keys(DB.sc);if(ks.length>60)ks.sort((a,b)=>DB.sc[a].t-DB.sc[b].t).slice(0,ks.length-60).forEach(k=>delete DB.sc[k]);
   save();return items;
 }
+function addVid(title,yt,vt,alts){
+  DB.vids=DB.vids.filter(x=>x.yt!==yt);
+  const v={id:Date.now().toString(36),title,lv:fLv,yt,vt:vt||'',alts:alts||[],ytOff:0};
+  DB.vids.unshift(v);if(DB.vids.length>30)DB.vids.length=30;save();renderRecent();return v;
+}
+function ytSearchUrl(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(LV_Q[fLv](q));}
+function showGuide(q,opened){
+  const u=ytSearchUrl(q);
+  $('fres').innerHTML=`<div class="guide"><b>유튜브에서 치고 싶은 영상을 고르세요</b>
+   <ol><li>마음에 드는 영상을 누르고 <b>공유</b>를 누릅니다.</li><li>공유 목록에서 <b>피아노</b>를 고르면 바로 연습이 시작됩니다.</li></ol>
+   공유 목록에 피아노가 없으면, 영상 <b>링크 복사</b> 후 위 칸에 붙여 넣고 찾기를 누르세요.
+   <a class="big" href="${u}" target="_blank" rel="noopener">${opened?'유튜브 검색 결과 다시 열기':'유튜브 검색 결과 열기'}</a></div>`;
+}
 async function runFinder(){
-  const q=$('fq').value.trim();if(!q){toast('곡 제목을 넣어 주세요');return;}
-  if(!DB.ytKey){$('kbx').open=true;toast('처음 한 번은 유튜브 검색 키가 필요해요');return;}
-  const res=$('fres');res.innerHTML='<div style="font-weight:700;padding:6px 2px">찾는 중…</div>';
+  const q=$('fq').value.trim();if(!q){toast('치고 싶은 곡 제목을 넣어 주세요');$('fq').focus();return;}
+  const id=ytId(q);
+  if(id){$('fq').value='';$('fres').innerHTML='';const v=addVid('유튜브 영상',id);openVid(v.id);return;}
+  if(!DB.ytKey){let ok=false;try{ok=!!window.open(ytSearchUrl(q),'_blank');}catch(e){}showGuide(q,ok);return;}
+  $('fres').innerHTML='<div class="guide"><b>가장 좋은 연습 영상을 고르는 중…</b></div>';
   try{
     const items=await findVideos(q,fLv);
-    if(!items.length){res.innerHTML='<div style="font-weight:700;padding:6px 2px">맞는 영상을 못 찾았어요. 제목을 바꿔 보세요.</div>';return;}
-    const best=items[0];
-    const v={id:Date.now().toString(36),title:q,lv:fLv,yt:best.id,vt:best.title,alts:items,ytOff:0};
-    DB.vids=DB.vids.filter(x=>!(x.title===q&&x.lv===fLv));DB.vids.unshift(v);save();
-    fLast=v;
-    res.innerHTML=`<div style="font-weight:700;padding:2px">가장 좋은 영상을 골라 넣어 두었어요${best.why.length?' ('+best.why.join(', ')+')':''}</div>`+
-      vrow(best,true,'data-fopen="1"')+`<button class="big" id="fplay">바로 연습</button>`+
-      (items.length>1?`<div style="font-weight:700;padding:6px 2px 0">다른 후보 (누르면 바꿔요)</div>`+items.slice(1).map(a=>vrow(a,false,`data-fswap="${a.id}"`)).join(''):'');
-    $('fplay').onclick=()=>openVid(v.id);
-    res.querySelector('[data-fopen]').onclick=()=>openVid(v.id);
-    res.querySelectorAll('[data-fswap]').forEach(b=>b.onclick=()=>{const a=items.find(x=>x.id===b.dataset.fswap);v.yt=a.id;v.vt=a.title;save();toast('영상을 바꿨어요');openVid(v.id);});
-    document.querySelectorAll('.vcard').length!==DB.vids.length&&refreshVidCards();
-  }catch(e){res.innerHTML='';toast(e.message||'검색에 실패했어요',4000);}
+    if(!items.length){showGuide(q,false);toast('맞는 영상을 못 찾았어요. 유튜브에서 직접 골라 주세요',3500);return;}
+    $('fres').innerHTML='';
+    const v=addVid(q,items[0].id,items[0].title,items);openVid(v.id);
+    toast('추천 영상으로 시작해요. 다른 영상은 첫 화면 "최근 연습"에서 바꿀 수 있어요',4000);
+  }catch(e){showGuide(q,false);toast(e.message||'자동 선택에 실패했어요',4000);}
 }
-function refreshVidCards(){const q=$('fq').value,res=$('fres').innerHTML;renderMy();$('fq').value=q;$('fres').innerHTML=res;
-  const fp=$('fplay');if(fp&&fLast){fp.onclick=()=>openVid(fLast.id);const fo=document.querySelector('[data-fopen]');if(fo)fo.onclick=()=>openVid(fLast.id);
-    document.querySelectorAll('[data-fswap]').forEach(b=>b.onclick=()=>{const a=fLast.alts.find(x=>x.id===b.dataset.fswap);fLast.yt=a.id;fLast.vt=a.title;save();openVid(fLast.id);});}}
-function bindFinder(){
-  $('fgo').onclick=runFinder;$('fq').onkeydown=e=>{if(e.key==='Enter')runFinder();};
-  $('flv').onclick=e=>{const b=e.target.closest('button');if(!b)return;fLv=+b.dataset.v;document.querySelectorAll('#flv button').forEach(x=>x.classList.toggle('on',x===b));};
-  $('fkeysave').onclick=async()=>{const k=$('fkey').value.trim();if(!k){DB.ytKey=null;save();renderMy();return;}
-    DB.ytKey=k;try{await ytApi('videos',{part:'id',id:'jNQXAC9IVRw'});save();toast('검색 키를 저장했어요. 이제 제목으로 찾을 수 있어요');renderMy();}
-    catch(e){DB.ytKey=null;toast(e.message,4000);}};
-  document.querySelectorAll('[data-vplay]').forEach(b=>b.onclick=()=>openVid(b.dataset.vplay));
-  document.querySelectorAll('[data-valt]').forEach(b=>b.onclick=()=>{const x=$('valt_'+b.dataset.valt);x.style.display=x.style.display==='none'?'flex':'none';});
-  document.querySelectorAll('[data-vpick]').forEach(b=>b.onclick=()=>{const v=DB.vids.find(x=>x.id===b.dataset.vpick);const a=v.alts.find(x=>x.id===b.dataset.id);v.yt=a.id;v.vt=a.title;save();renderMy();toast('영상을 바꿨어요');});
-  document.querySelectorAll('[data-vdel]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.arm){DB.vids=DB.vids.filter(x=>x.id!==b.dataset.vdel);save();renderMy();}
-    else{b.dataset.arm=1;b.textContent='한 번 더 누르면 삭제됩니다';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='삭제';}},3000);}});
+function renderRecent(){
+  const R=$('recent');if(!R)return;
+  if(!DB.vids.length){R.innerHTML='';return;}
+  R.innerHTML=`<h2 class="sec">최근 연습</h2><div class="rlist">`+DB.vids.map(v=>`<div class="ritem">
+    <button class="vrow" data-vplay="${v.id}"><img src="https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg" alt=""><div><div class="vt">${esc(v.title)}</div><div class="vm">${LV_NAME[v.lv]||'쉬움'}${v.vt&&v.vt!==v.title?', '+esc(v.vt.slice(0,30)):''}</div></div></button>
+    <div class="ract">${(v.alts||[]).length>1?`<button data-valt="${v.id}">다른 영상</button>`:''}<button data-vdel="${v.id}">삭제</button></div>
+    <div class="vres" id="valt_${v.id}" style="display:none">${(v.alts||[]).map(a=>vrow(a,a.id===v.yt,`data-vpick="${v.id}" data-id="${a.id}"`)).join('')}</div></div>`).join('')+'</div>';
+  R.querySelectorAll('[data-vplay]').forEach(b=>b.onclick=()=>openVid(b.dataset.vplay));
+  R.querySelectorAll('[data-valt]').forEach(b=>b.onclick=()=>{const x=$('valt_'+b.dataset.valt);x.style.display=x.style.display==='none'?'flex':'none';});
+  R.querySelectorAll('[data-vpick]').forEach(b=>b.onclick=()=>{const v=DB.vids.find(x=>x.id===b.dataset.vpick);const a=v.alts.find(x=>x.id===b.dataset.id);v.yt=a.id;v.vt=a.title;save();renderRecent();openVid(v.id);});
+  R.querySelectorAll('[data-vdel]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.arm){DB.vids=DB.vids.filter(x=>x.id!==b.dataset.vdel);save();renderRecent();}
+    else{b.dataset.arm=1;b.textContent='한 번 더';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='삭제';}},3000);}});
+}
+function bindMyAuto(){
   document.querySelectorAll('[data-ytauto]').forEach(b=>b.onclick=async()=>{
-    if(!DB.ytKey){toast('위 "유튜브 검색 키"를 먼저 넣어 주세요',3000);$('kbx').open=true;return;}
-    const s=DB.my.find(x=>x.id===b.dataset.ytauto);b.textContent='찾는 중';
+    const s=DB.my.find(x=>x.id===b.dataset.ytauto),inp=b.parentElement.querySelector('input');
+    if(!DB.ytKey){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+' piano cover'),'_blank');toast('유튜브에서 영상 링크를 복사해 이 칸에 붙여 넣으세요',4000);return;}
+    b.textContent='찾는 중';
     try{const it=await findVideos(s.title.replace(/[_-]+/g,' '),3);b.textContent='자동 찾기';
       if(!it.length){toast('맞는 영상을 못 찾았어요');return;}
-      b.parentElement.querySelector('input').value='https://youtu.be/'+it[0].id;toast('찾은 영상: '+it[0].title.slice(0,40)+' (저장을 눌러 주세요)',4000);}
+      inp.value='https://youtu.be/'+it[0].id;toast('찾은 영상: '+it[0].title.slice(0,40)+' (저장을 눌러 주세요)',4000);}
     catch(e){b.textContent='자동 찾기';toast(e.message,4000);}});
 }
 function openVid(id){
   const v=DB.vids.find(x=>x.id===id);if(!v)return;
   openSong({id:'vid_'+id,lv:v.lv,title:v.title,bpm:120,bpb:4,spd:.75,ped:.3,notes:[],yt:v.yt,lead:0,ytOff:0,videoOnly:true,my:v});
+}
+function initHero(){
+  $('fgo').onclick=runFinder;$('fq').onkeydown=e=>{if(e.key==='Enter')runFinder();};
+  $('flv').onclick=e=>{const b=e.target.closest('button');if(!b)return;fLv=+b.dataset.v;document.querySelectorAll('#flv button').forEach(x=>x.classList.toggle('on',x===b));};
+  $('fkey').value=DB.ytKey||'';$('keyst').textContent=DB.ytKey?'켜짐':'꺼짐';
+  $('fkeysave').onclick=async()=>{const k=$('fkey').value.trim();
+    if(!k){DB.ytKey=null;save();$('keyst').textContent='꺼짐';toast('자동 선택을 껐어요');return;}
+    DB.ytKey=k;try{await ytApi('videos',{part:'id',id:'jNQXAC9IVRw'});save();$('keyst').textContent='켜짐';toast('이제 찾기를 누르면 앱이 영상을 골라 바로 시작해요',3500);}
+    catch(e){DB.ytKey=null;toast(e.message,4000);}};
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display='';});
+  window.addEventListener('appinstalled',()=>{$('inst').style.display='none';toast('설치했어요. 이제 유튜브 공유 목록에 피아노가 나와요',4000);});
+  $('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;$('inst').style.display='none';};
+  renderRecent();
+  // 유튜브 앱에서 "공유"로 들어온 경우
+  const p=new URLSearchParams(location.search);const sid=ytId((p.get('url')||'')+' '+(p.get('text')||''));
+  if(sid){history.replaceState(null,'',location.pathname);
+    let t=(p.get('title')||'').replace(/\s*-\s*YouTube\s*$/i,'').trim();
+    const v=addVid(t&&!/^https?:/.test(t)?t.slice(0,40):'유튜브 영상',sid);openVid(v.id);}
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){curTab=b.dataset.t;renderHome();}};
@@ -543,7 +583,10 @@ function ytSetup(s){
       events:{
         onReady:()=>{YTP.ready=true;$('ytMsg').textContent='';
           try{const r=YTP.p.getAvailablePlaybackRates();if(r&&r.length)YTP.rates=r;}catch(e){}
-          S.speed=snapRate(S.speed);syncBar();ytSound();if(S.song&&!S.started)showReady();},
+          S.speed=snapRate(S.speed);syncBar();ytSound();
+          if(s.videoOnly&&s.my){try{const vd=YTP.p.getVideoData();if(vd&&vd.title){if(!s.my.vt)s.my.vt=vd.title;
+            if(s.my.title==='유튜브 영상'){s.my.title=vd.title.slice(0,40);s.title=s.my.title;$('pTitle').textContent=s.title;}save();}}catch(e){}}
+          if(S.song&&!S.started)showReady();},
         onError:e=>{YTP.err=e.data;$('ytMsg').textContent='';$('ytwrap').classList.add('hide');
           toast(e.data===101||e.data===150?'이 영상은 다른 곳에서 재생이 막혀 있어요. 다른 영상을 연결해 주세요':'영상을 재생할 수 없어요. 앱 소리로 연습합니다',4000);
           if(S.song&&!S.started)showReady();}
@@ -689,7 +732,7 @@ function finish(){
   if(next)$('nx').onclick=()=>{next[1]();reset();syncBar();showReady();};
   $('again').onclick=()=>{reset();start();};$('bk').onclick=goHome;
 }
-function goHome(){S.playing=false;stopAll();ytTeardown();$('ytbar').classList.remove('on');S.song=null;$('player').classList.remove('on');$('home').classList.add('on');renderHome();}
+function goHome(){S.playing=false;stopAll();ytTeardown();$('ytbar').classList.remove('on');S.song=null;$('player').classList.remove('on');$('home').classList.add('on');renderHome();renderRecent();}
 
 $('bBack').onclick=goHome;
 $('bPlay').onclick=()=>{if(S.playing)pause();else start();};
@@ -882,7 +925,7 @@ function draw(now){
     ctx.fillStyle='#16181D';rr(W/2-tw/2,16,tw,40,20);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,W/2,37);}
 }
 
-renderHome();
+renderHome();initHero();
 requestAnimationFrame(tick);
 </script>
 </body>

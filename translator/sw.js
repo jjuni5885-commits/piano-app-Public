@@ -1,0 +1,5 @@
+const V='tr-3b5c176c9b',A=['./','index.html','manifest.json','icon192.png','icon512.png','engine/asr.js','engine/dl.js','engine/cmvn.json','engine/tokens.json','engine/silero.onnx','engine/ort-wasm-simd-threaded.wasm','engine/ort-wasm-simd-threaded.mjs','engine/wllama.js','engine/wllama.wasm'];
+const H=r=>{const h=new Headers(r.headers);h.set('Cross-Origin-Opener-Policy','same-origin');h.set('Cross-Origin-Embedder-Policy','require-corp');h.set('Cross-Origin-Resource-Policy','same-origin');return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});};
+oninstall=e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting()));
+onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tr-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()));
+onfetch=e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)).then(H));};

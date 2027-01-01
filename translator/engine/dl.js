@@ -1,0 +1,13 @@
+/* 큰 파일 내려받기: 끊겨도 이어받고 기기 저장소(OPFS)에 둔다 */
+onmessage=async e=>{const{name,url,size}=e.data;let h;try{
+ const d=await navigator.storage.getDirectory(),f=await d.getFileHandle(name+'.part',{create:true});h=await f.createSyncAccessHandle();
+ let at=h.getSize();if(at>size){h.truncate(0);at=0;}let fail=0;
+ while(at<size){try{
+   const r=await fetch(url,{headers:at?{Range:'bytes='+at+'-'}:{},cache:'no-store'});
+   if(r.status===200&&at){h.truncate(0);at=0;}else if(!r.ok)throw new Error('서버 응답 '+r.status);
+   const rd=r.body.getReader();let last=0,fl=0;
+   for(;;){const{done,value}=await rd.read();if(done)break;if(at+value.length>size)throw new Error('파일 크기가 다릅니다');h.write(value,{at});at+=value.length;fl+=value.length;fail=0;if(fl>3e7){h.flush();fl=0;}
+    if(at-last>1e6){last=at;postMessage({op:'p',name,at});}}
+  }catch(x){if(x.name==='QuotaExceededError'||/크기/.test(x.message)||++fail>5)throw x;h.flush();postMessage({op:'retry',name,at,msg:x.message});await new Promise(r=>setTimeout(r,1500*fail));}}
+ h.flush();h.close();h=null;await f.move(name);postMessage({op:'done',name});
+}catch(x){try{h&&(h.flush(),h.close());}catch(_){}postMessage({op:'err',name,msg:x.name==='QuotaExceededError'?'저장 공간이 모자랍니다':x.message});}};

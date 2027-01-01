@@ -9,5 +9,5 @@ onmessage=async e=>{const{name,url,size}=e.data;let h;try{
    for(;;){const{done,value}=await rd.read();if(done)break;if(at+value.length>size)throw new Error('파일 크기가 다릅니다');h.write(value,{at});at+=value.length;fl+=value.length;fail=0;if(fl>3e7){h.flush();fl=0;}
     if(at-last>1e6){last=at;postMessage({op:'p',name,at});}}
   }catch(x){if(x.name==='QuotaExceededError'||/크기/.test(x.message)||++fail>5)throw x;h.flush();postMessage({op:'retry',name,at,msg:x.message});await new Promise(r=>setTimeout(r,1500*fail));}}
- h.flush();h.close();h=null;await f.move(name);postMessage({op:'done',name});
+ h.flush();h.close();h=null;try{await f.move(name);}catch(_){}postMessage({op:'done',name});
 }catch(x){try{h&&(h.flush(),h.close());}catch(_){}postMessage({op:'err',name,msg:x.name==='QuotaExceededError'?'저장 공간이 모자랍니다':x.message});}};

@@ -38,7 +38,7 @@ async function rec(pcm,lang){const f=feats(pcm);if(!f)return{text:'',lang:''};co
  g.dispose&&g.dispose();
  return{text:s.replace(/<\|[^|]*\|>/g,'').replace(/▁/g,' ').trim(),lang:(tags[0]||'').replace(/[<|>]/g,''),sc:{ko:tags.ko,zh:tags.zh,yue:tags.yue,en:tags.en},conf:cn?conf/cn:0,tags:tags.slice(0,4)};}
 let IDX={},vs=null,VS=null,VC=new Float32Array(64);
-async function vad(f){const x=new Float32Array(576);x.set(VC);x.set(f,64);VC=f.slice(448);
+async function vad(f,g){const x=new Float32Array(576);x.set(VC);for(let i=0;i<512;i++)x[64+i]=f[i]*g;VC=x.slice(512);
  const r=await vs.run({input:new ort.Tensor('float32',x,[1,576]),state:VS,sr:new ort.Tensor('int64',BigInt64Array.of(16000n),[])});VS=r.stateN;return r.output.data[0];}
 const ortInit=m=>{ort.env.wasm.numThreads=m.threads;ort.env.wasm.wasmBinary=m.wasm;ort.env.wasm.wasmPaths={mjs:m.mjs};ort.env.wasm.proxy=false;};
 const reset=()=>{VS=new ort.Tensor('float32',new Float32Array(256),[2,1,128]);VC.fill(0);};
@@ -47,7 +47,7 @@ onmessage=e=>{chain=chain.then(()=>handle(e.data));};
 async function handle(m){try{
  if(m.op==='vinit'){ortInit(m);vs=await ort.InferenceSession.create(new Uint8Array(m.model),{executionProviders:['wasm']});reset();postMessage({op:'ready'});}
  else if(m.op==='vreset')reset();
- else if(m.op==='vad'){const p=await vad(m.f);postMessage({op:'vad',p,f:m.f,n:m.n},[m.f.buffer]);}
+ else if(m.op==='vad'){const p=await vad(m.f,m.g||1);postMessage({op:'vad',p,f:m.f,n:m.n},[m.f.buffer]);}
  else if(m.op==='init'){ortInit(m);
   CM=m.cmvn;TOK=m.tokens;for(const k of['ko','zh','yue','en','ja'])IDX[k]=TOK.indexOf('<|'+k+'|>');
   sess=await ort.InferenceSession.create(new Uint8Array(m.model),{executionProviders:['wasm'],graphOptimizationLevel:'all',enableCpuMemArena:true});

@@ -3,8 +3,8 @@ var Module={},SVC,MODELS={};
 function mem(b,a){const x=new Module.AlignedMemory(b.byteLength,a);x.getByteArrayView().set(new Int8Array(b));return x;}
 function load(k,f){const v=new Module.AlignedMemoryList();(f.vocab?[f.vocab]:[f.srcVocab,f.trgVocab]).forEach(b=>v.push_back(mem(b,64)));
  const c='beam-size: 1\nnormalize: 1.0\nword-penalty: 0\ncpu-threads: 0\ngemm-precision: int8shiftAlphaAll\nskip-cost: true\nalignment: soft\nquiet: false\nquiet-translation: false\nmax-length-break: 128\nmini-batch-words: 1024\nworkspace: 128\nmax-length-factor: 2.0\n';
- MODELS[k]=new Module.TranslationModel(c,mem(f.model,256),mem(f.lexicalShortlist,64),v,null);}
-function tr(path,text){const i=new Module.VectorString(),o=new Module.VectorResponseOptions();i.push_back(text);o.push_back({alignment:false,html:false,qualityScores:false});
+ if(MODELS[k])MODELS[k].delete();MODELS[k]=new Module.TranslationModel(c,mem(f.model,256),mem(f.lexicalShortlist,64),v,null);v.delete();}
+function tr(path,text){if(!text||!text.trim())return '';const i=new Module.VectorString(),o=new Module.VectorResponseOptions();i.push_back(text);o.push_back({alignment:false,html:false,qualityScores:false});
  const r=path.length>1?SVC.translateViaPivoting(MODELS[path[0]],MODELS[path[1]],i,o):SVC.translate(MODELS[path[0]],i,o);
  const s=r.get(0).getTranslatedText();r.delete();i.delete();o.delete();return s;}
 onmessage=e=>{const m=e.data;try{

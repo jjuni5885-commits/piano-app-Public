@@ -51,13 +51,19 @@ progress{width:100%;height:14px;accent-color:var(--me)}
 .mic.y{background:var(--you);min-height:72px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.mic.y.on{background:var(--warn)}.mic.y span,.mic.y small{display:block;line-height:1.25}.mic.y small{font-size:14px}
 .ta{padding:10px 14px;margin-top:8px;resize:vertical;font-family:inherit}.plc .row{margin:0 0 6px;padding:0}.plc small{font-size:18px}.bar .chip{font-size:13px}
 .ex{flex-wrap:nowrap;overflow-x:auto;flex:none}.ex .chip{flex:none;padding:6px 12px}.card .ex{flex-wrap:wrap}.side .big{min-height:42px}.info{max-height:66px;overflow:auto;flex:none;word-break:keep-all}
+.st{font-size:16px;padding:2px 0}.st[data-s]:not([data-s=""]){margin:-4px -8px 4px;padding:4px 10px;border-radius:12px;color:#fff;font-size:18px}.st[data-s=me]{background:var(--me)}.st[data-s=you]{background:var(--you)}.st[data-s=tr]{background:var(--sub)}
+@media(prefers-color-scheme:dark){.st[data-s]:not([data-s=""]){color:#14101F}}
+.bd{margin-left:auto;flex:none;padding:2px 10px;border-radius:10px;border:2px dashed var(--warn);color:var(--warn);font-size:13px}.bd.ok{border:2px solid var(--you);color:var(--you)}
+#sit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:none}#sit .chip{padding:4px;min-height:48px;font-size:15px}#sit .sos{border:2px solid var(--warn);color:var(--warn)}
+.nr{font-size:14px;font-weight:700;padding-bottom:6px;white-space:nowrap}.nr .chip{border:2px solid var(--you)}.chip.go{border:2px solid var(--me);color:var(--me)}.chip[aria-pressed=true]{border:2px solid var(--me);color:var(--me)}
+.side.me.w{flex:1.7}#me:has(#sit:not([hidden])) .big{flex:none;min-height:0}#me:has(#sit:not([hidden])) .ph{font-size:16px}#sit{margin-top:4px}.side .ex{min-height:46px}.side .ex:empty{min-height:0}.info{max-height:44px}
 </style></head><body><main>
 <div class="bn" id="inapp" hidden><span id="inapp-t"></span><button class="chip" id="inapp-b">크롬으로 열기</button></div>
 <section class="pane" id="p-talk">
  <div class="bn" id="lite" hidden><span id="lite-t"></span><button class="chip" id="lite-b">다시 켜기</button></div>
  <div class="bar"><button class="chip" id="b-spk" aria-pressed="false">내 말 소리 끔</button><button class="chip" id="b-stop" hidden>소리 멈춤</button><button class="chip" id="b-ear" aria-pressed="false">이어폰 끔</button><button class="chip" id="b-can" disabled>취소</button><button class="chip" id="b-new" disabled>새 대화</button></div>
  <div class="side you" id="you"><div class="st"><span class="dot" id="d-you"></span><span id="s-you" lang="zh-CN">请说话</span></div><div class="big" id="t-you" lang="zh-CN" aria-live="polite"></div><div class="ex" id="x-you"></div></div>
- <div class="side me" id="me"><div class="st"><span class="dot" id="d-me"></span><span id="s-me">준비 중</span></div><div class="big" id="t-me" lang="ko" aria-live="polite"></div><div class="info" id="i-me"></div><div class="ex" id="x-me"></div></div>
+ <div class="side me" id="me"><div class="st"><span class="dot" id="d-me"></span><span id="s-me">준비 중</span><span class="bd" id="bd" hidden></span></div><div class="big" id="t-me" lang="ko" aria-live="polite"></div><div id="sit" hidden></div><div class="info" id="i-me"></div><div class="ex nr" id="n-me"></div><div class="ex" id="x-me"></div></div>
  <form class="ctl" id="typ" hidden><input class="txt" id="ti" lang="ko" aria-label="한국어 입력" placeholder="한국어나 중국어로 쓰기" enterkeyhint="send" autocomplete="off"><button class="sq" type="submit">통역</button></form>
  <div class="lvb" id="lvb" hidden><i id="lv"></i></div>
  <div class="bar low"><button class="chip" id="b-flip" aria-pressed="true">마주보기</button><button class="chip" id="b-typ" aria-pressed="false">글로 쓰기</button><button class="chip" id="b-off" hidden>듣기 끄기</button></div>
@@ -67,7 +73,7 @@ progress{width:100%;height:14px;accent-color:var(--me)}
 <section class="pane" id="p-log" hidden><div class="scroll" id="log"></div></section>
 <section class="pane" id="p-set" hidden><div class="scroll">
  <div class="card step" id="ios" hidden><h2>아이폰은 이 순서로 하세요</h2><ol><li><b>홈 화면에 추가</b>사파리의 공유 단추(안 보이면 점 세 개 단추 안)를 누르고 "홈 화면에 추가"를 고릅니다.</li><li><b>사파리를 닫고 "통역" 아이콘으로 다시 열기</b>사파리에서 받은 엔진은 아이콘 앱에서 쓸 수 없습니다.</li><li><b>아이콘으로 연 화면에서 엔진 내려받기</b>"준비" 탭의 내려받기 단추를 누릅니다.</li></ol></div>
- <div class="card"><h2>통역 엔진 내려받기</h2><label class="set">어느 여행에 쓰나요<select id="o-ed" class="chip"><option value="zh">중국판 (중국어, 광둥어)</option><option value="en">미국판 (영어)</option></select></label><p id="dl-t"></p><progress id="dl-p" max="1" value="0" hidden></progress><p id="ioswarn" class="info w" hidden>지금은 사파리로 열려 있습니다. 위 순서대로 홈 화면 아이콘으로 연 뒤에 받으세요.</p><button class="pri" id="dl-b">엔진 내려받기 (약 1.5GB)</button></div>
+ <div class="card"><h2>통역 엔진 내려받기</h2><label class="set">어느 여행에 쓰나요<select id="o-ed" class="chip"><option value="zh">중국판 (중국어, 광둥어)</option><option value="en">미국판 (영어)</option></select></label><p id="dl-t"></p><progress id="dl-p" max="1" value="0" hidden></progress><p id="ioswarn" class="info w" hidden>지금은 사파리로 열려 있습니다. 위 순서대로 홈 화면 아이콘으로 연 뒤에 받으세요.</p><button class="pri" id="dl-b">엔진 내려받기 </button></div>
  <div class="card" id="and"><h2>홈 화면에 추가</h2><p>크롬 오른쪽 위 메뉴(점 세 개)에서 "홈 화면에 추가"를 누릅니다. 인터넷이 끊겨도 아이콘으로 열립니다.</p><button class="sec" id="inst" hidden>홈 화면에 추가</button></div>
  <div class="card"><h2>출발 전 점검</h2><p>비행기 모드로 바꾸고 앱을 완전히 닫았다가 다시 연 뒤 눌러 보세요.</p><button class="sec" id="chk">점검하기</button><div id="chk-r"></div></div>
  <div class="card"><h2>설정</h2>
@@ -83,7 +89,7 @@ progress{width:100%;height:14px;accent-color:var(--me)}
   <label class="set">1달러 = 원 (1/1 시세)<input type="number" class="chip" id="o-usd" inputmode="decimal"></label>
   <label class="set">빠르기<select id="o-gpu" class="chip"><option value="auto">자동</option><option value="gpu">그래픽 칩 사용</option><option value="cpu">안정 우선</option></select></label>
   <button class="sec" id="mtre" hidden>번역 엔진 다시 켜 보기</button><button class="sec" id="del">엔진 지우기 (여행이 끝난 뒤)</button></div>
- <div class="card"><h2>알아 두기</h2><p>말과 통역문은 휴대폰 밖으로 나가지 않습니다. 약, 알레르기, 계약, 세관처럼 중요한 말은 "뜻 확인"을 누르거나 여행 문장을 쓰세요.</p><p style="font-size:14px">음성인식 SenseVoice(FunAudioLLM), 번역 Hy-MT3(Tencent, Apache 2.0), 영어판 번역 Bergamot(Mozilla Firefox, MPL 2.0), 실행 wllama, ONNX Runtime, 음성 감지 Silero VAD, 문장 음성 Kokoro(합성 음성)</p></div>
+ <div class="card"><h2>알아 두기</h2><p>말과 통역문은 휴대폰 밖으로 나가지 않습니다. 약, 알레르기, 계약, 세관처럼 중요한 말은 "뜻 확인"을 누르거나 여행 문장을 쓰세요.</p><p style="font-size:14px">음성인식 SenseVoice(FunAudioLLM), 번역 Hy-MT3(Tencent, Apache 2.0), 영어판 번역 PLaMo 3 Translate(Preferred Networks, PLaMo Community License), Bergamot(Mozilla Firefox, MPL 2.0), 실행 wllama, ONNX Runtime, 음성 감지 Silero VAD, 문장 음성 Kokoro(합성 음성)</p></div>
 </div></section>
 </main>
 <nav role="tablist"><button role="tab" data-t="talk" aria-selected="true">통역</button><button role="tab" data-t="ph">여행 문장</button><button role="tab" data-t="log">기록</button><button role="tab" data-t="set">준비</button></nav>
@@ -121,6 +127,14 @@ money:'num',
 time:[['五分钟左右。','5분쯤요.'],['十分钟左右。','10분쯤요.'],['半个小时左右。','30분쯤요.'],['一个小时左右。','1시간쯤요.'],['我写给你看。','제가 써서 보여 드릴게요.'],['我不清楚。','저는 잘 몰라요.']],
 wait:[['有位子，请进。','자리 있습니다. 들어오세요.'],['要等十分钟左右。','10분쯤 기다리셔야 해요.'],['要等半个小时左右。','30분쯤 기다리셔야 해요.'],['请先取号。','먼저 번호표를 뽑으세요.'],['可以拼桌吗？','합석해도 괜찮으세요?'],['已经打烊了。','영업이 끝났습니다.']]
 };
+const RPE={
+ok:[['Yes, that\'s fine.','네, 됩니다.'],['No, sorry.','안 됩니다.'],['Just a moment, please.','잠깐만 기다려 주세요.'],['I need to see your ID.','신분증을 보여 주세요.'],['Please follow me.','저를 따라오세요.'],['I\'m not sure.','저는 잘 몰라요.']],
+yes:[['Yes.','네.'],['No.','아니요.'],['We don\'t have it.','없습니다.'],['It\'s sold out.','다 팔렸습니다.'],['Let me check.','잠깐만요, 확인해 볼게요.'],['I\'m not sure.','저는 잘 몰라요.']],
+dir:[['Go straight.','쭉 가세요.'],['Turn left.','왼쪽으로 가세요.'],['Turn right.','오른쪽으로 가세요.'],['It\'s upstairs.','위층에 있어요.'],['It\'s downstairs.','아래층에 있어요.'],['It\'s far. Take a taxi or the subway.','멀어요. 택시나 지하철을 타세요.']],
+time:[['About 5 minutes.','5분쯤요.'],['About 10 minutes.','10분쯤요.'],['About 20 minutes.','20분쯤요.'],['About half an hour.','30분쯤요.'],['About an hour.','1시간쯤요.'],['I\'m not sure.','저는 잘 몰라요.']]
+};
+// 내가 한 질문에 상대가 눌러 답할 단추를 고른다
+function rpFor(k){if(!/[?？]\s*$|(까요|나요|가요|어디예요|얼마예요|몇 시예요)[.]?\s*$/.test(k))return 0;if(/얼마나 걸|몇 분|얼마나 기다/.test(k))return'time';if(/얼마|가격/.test(k))return'num';if(/몇 시|언제/.test(k))return'clk';if(/몇 (층|번|호)/.test(k))return'no';if(/어디|어느 (쪽|방향)/.test(k))return'dir';if(/(뭐|무엇|무슨|왜|누구|어떻게|어느)/.test(k))return 0;if(/있어요|있나요|있습니까|계세요|남았/.test(k)&&!/수 있/.test(k))return'yes';if(/돼요|되나요|될까요|수 있|주실|까요/.test(k))return'ok';return'yes';}
 // 번역할 때 뜻을 고정하는 낱말 [한국어 찾기, 중국어]
 const TERMS=[['고수','香菜'],['보증금','押金'],['화창베이','华强北'],['난유','南油'],['푸톈','福田'],['서커우','蛇口'],['난산','南山'],['뤄후','罗湖'],['록마차우','落马洲'],['애드미럴티','金钟'],['센트럴','中环'],['삼수이포','深水埗'],['피크','太平山顶'],['타이파','氹仔'],['코타이','路氹'],['베네시안','威尼斯人'],['마카오','澳门'],['홍콩','香港'],['선전','深圳'],['완샹청','万象城'],['인재공원','人才公园'],['원단','布料'],['부자재','辅料'],['입국신고서','入境卡'],['디디','滴滴'],['알리페이','支付宝'],['위챗','微信'],['페리','轮渡'],['배표','船票'],['보조배터리','充电宝'],['순환버스','接驳车'],['체크인','办理入住'],['체크아웃','退房'],['에그타르트','蛋挞'],['영수증','收据'],['앞접시','小碟子'],['박스','包装盒'],['사천','四川'],['샷 추가','加一份浓缩'],['터미널','码头'],['공항','机场'],['드론','无人机'],['캐리어','行李箱'],['에어컨','空调'],['횡단보도','人行横道'],['옥토퍼스','八达通'],['검문소','口岸'],['훠궈','火锅'],['딤섬','点心'],['정품','正品'],['깎아','便宜一点'],['큐알','二维码']];
 // 자주 나오는 말의 확인된 번역. N 은 숫자 자리
@@ -203,7 +217,7 @@ function enNum(s){s=ordEn(s).replace(/\b(good|this|that|another|which|any|no|eve
 const ekey=s=>enNum(s).toLowerCase().replace(/\bwhat is\b/g,"what's").replace(/\bthat will\b/g,"that'll").replace(/\bit is\b/g,"it's").replace(/^(okay|ok|alright|all right|so|and|hi|hello|hey|sir|um|uh|yeah)[,. ]+/,'').replace(/[,. ]+(please|sir|guys|ma'am|today|then)[.?! ]*$/,'').replace(/(\d+)(?:st|nd|rd|th)\b/g,'$1').replace(/\$/g,'').replace(/ dollars?\b/g,'');
 // 거의 같은 말이 아니라 같은 말일 때만 붙인다. 관사, please, just 같은 군말과 줄임말 차이만 무시한다
 const EX=[[/\bi'd\b/g,'i would'],[/\b(\w+)'ll\b/g,'$1 will'],[/\b(what|that|it|there|here|where|how|who)'s\b/g,'$1 is'],[/\b(we|you|they)'re\b/g,'$1 are'],[/\bi'm\b/g,'i am'],[/\b(we|you|i|they)'ve\b/g,'$1 have'],[/\bcan't\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\bcannot\b/g,'can not'],[/\b(\w+)n't\b/g,'$1 not'],[/\bcould you\b/g,'can you'],[/\bbackpacks?\b/g,'backpack'],[/\b(1)(?= (?:bag|ticket|moment|second)\b)/g,'1']];
-const eKey=s=>{let t=enNum(s.replace(/[’‘]/g,"'")).toLowerCase().replace(/\$/g,'').replace(/ (?:dollars?|bucks)\b/g,'').replace(/(\d)(?:st|nd|rd|th)\b/g,'$1');for(const[a,b]of EX)t=t.replace(a,b);return t.replace(/[^\w.\s]/g,' ').replace(/\.(?!\d)/g,' ').replace(/^\s*(?:(?:okay|ok|alright|all right|so|and|hi|hello|hey|um|uh|yeah|yes|well|now|there)\s+)+(?=\S)/,'').split(/\s+/).filter(w=>w&&!/^(a|an|the|please|just|sir|ma|am_|maam|guys|guy|then|today|now)$/.test(w)).join(' ');};
+const eKey=s=>{let t=enNum(s.replace(/[’‘]/g,"'")).toLowerCase().replace(/\$/g,'').replace(/ (?:dollars?|bucks)\b/g,'').replace(/(\d)(?:st|nd|rd|th)\b/g,'$1');for(const[a,b]of EX)t=t.replace(a,b);return t.replace(/[^\w.\s]/g,' ').replace(/\.(?!\d)/g,' ').replace(/^\s*(?:(?:okay|ok|alright|all right|so|and|hi|hello|hey|um|uh|yeah|yes|well|now|there)\s+)+(?=\S)/,'').split(/\s+/).filter(w=>w&&!/^(a|an|the|please|just|sir|ma|am_|maam|hon|honey|sweetie|folks|guys|guy|then|today|now)$/.test(w)).join(' ');};
 let EI=null;
 function tmEn(s){s=s.replace(/I\.D\./g,'ID');if(!EI){EI=new Map();for(const p of TME){const k=eKey(p[0]).replace(/\bn\b/g,'#');EI.has(k)||EI.set(k,p);}}
  const v=[],a=eKey(s).replace(/\d+(?:\.\d+)?/g,m=>{v.push(m);return'#';});const p=EI.get(a);if(p)return fill(p[1],v);const c=/^(?:for )?#$/.test(a)&&/\$|dollar|buck/i.test(s);return c?v[0]+'달러예요.':null;}
@@ -228,16 +242,201 @@ function tplEn(ko){let s=ko.replace(/[.,!?~]/g,' ').replace(/\s+/g,' ').trim().r
 const gate=s=>{const m=/\bgate\b.*?\b(?:changed|moved|switched) to (?:gate )?([A-Z]? ?\d+[A-Z]?)\b/i.exec(s);return m?'탑승구가 '+m[1].replace(' ','').toUpperCase()+'번으로 바뀌었어요.':null;};
 const fixEn=(d,ko)=>/^(제 )?이름은/.test(ko)?d.replace(/^(His|Her) name is/,'The name is'):d;
 const usd=s=>{const o=[];for(const m of enNum(s).matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?) ?(?:dollars?|bucks|달러)/gi))o.push(+(m[1]||m[2]).replace(/,/g,''));return[...new Set(o)];};
+// 새 엔진이 되풀이하는 버릇만 고친다
+const fixKo=(d,s)=>{if(/\bbins?\b/i.test(s)&&/laptop|shoe|bag|belt|phone|pocket|jacket|coat|tray/i.test(s))d=d.replace(/쓰레기통|휴지통/g,'바구니');return d.replace(/([가-힣])래(?=[.?!]|$)/g,'$1래요').replace(/(그녀|그)가 /g,(m,a)=>/\b(she|he)\b/i.test(s)?'이분이 ':m).replace(/이 라인은/g,'이 줄은').replace(/스와이프해/g,'긁어').replace(/, 안 통했어요/,', 결제가 안 됐어요');};
 const politeE=t=>plainEnd(polite(t.replace(/과체중/g,'무게 초과').replace(/예금/g,'보증금').replace(/수표/g,'계산서').replace(/부수적 ?인 것(들)?에 대해/g,'부대비용으로').replace(/(\d+)초 거리/g,'$1번가').replace(/가방을 떠날/g,'가방을 맡길').replace(/것입니다/g,'거예요').replace(/(당신|우리)의\s/g,'').replace(/당신은 |당신이 |우리는 |그것은 /g,'').replace(/준비 될/g,'준비될').replace(/나눠고/g,'나누고')).replace(/미안하다(?=[.,!?]|$)/g,'미안해요').replace(/하십시오/g,'하세요').replace(/으십시오/g,'으세요').replace(/십시오/g,'세요').replace(/([가-힣])요요(?=[.,!?]|$)/g,'$1요'));
+// 영어판 확인 문장 추가(1/1 밤). 왼쪽과 같은 말일 때만 쓴다
+TMKE.push(...`배 타는 곳이 어디예요?|Where do I get on the boat?
+저는 매운 걸 잘 못 먹어요.|I can't eat spicy food very well.
+매운 거 못 먹어요.|I can't eat spicy food.
+이 콜라 리필 돼요?|Do you do free refills?
+리필 돼요?|Do you do free refills?
+분실물은 어디에 물어봐요?|Where's the lost and found?
+잃어버린 물건은 어디에 물어봐요?|Where's the lost and found?
+신발 사이즈 좀 봐 주세요.|Could you check my shoe size, please?
+발 사이즈 좀 재 주세요.|Could you measure my feet, please?
+이거 한 치수 큰 걸로 있어요?|Do you have this one size up?
+한 치수 작은 걸로 있어요?|Do you have this one size down?
+다른 색 있어요?|Do you have this in another color?
+새 상품 있어요?|Do you have a new one?
+이거 세일해요?|Is this on sale?
+충전기는 어디서 살 수 있어요?|Where can I buy a charger?
+충전기를 호텔에 두고 왔는데 어디서 살 수 있을까요?|I left my charger at the hotel. Where can I buy one?
+줄 서신 거예요?|Are you in line?
+여기가 줄이에요?|Is this the line?
+줄이 어디예요?|Where's the end of the line?
+이 자리 비어 있나요?|Is this seat taken?
+여기 앉아도 돼요?|Is it okay if I sit here?
+저희 음식이 아직 안 나왔어요.|Our food hasn't come out yet.
+음식이 아직 안 나왔어요.|Our food hasn't come out yet.
+덜 짜게 해 주실 수 있어요?|Could you make it less salty?
+덜 짜게 해 주세요.|Could you make it less salty, please?
+소스는 따로 주세요.|Could I have the sauce on the side, please?
+나눠 먹을 거예요.|We're going to share.
+우리는 나눠 먹을 거예요.|We're going to share.
+따로 계산할게요.|Could we get separate checks, please?
+같이 계산할게요.|We'll pay together.
+스테이크를 좀 더 익혀 주세요.|Could you cook the steak a little more, please?
+음식이 식었어요.|The food is cold.
+포크 하나 더 주세요.|Could I have another fork, please?
+케첩 주세요.|Could I have some ketchup, please?
+지하철을 반대 방향으로 탔어요.|I took the subway in the wrong direction.
+내려야 할 역을 지나쳤어요.|I missed my stop.
+이번 역에서 내려요?|Do I get off at this stop?
+여기서 걸어가면 얼마나 걸려요?|How long does it take to walk there from here?
+걸어갈 수 있어요?|Is it within walking distance?
+길을 건너도 돼요?|Is it okay to cross now?
+여기서 가장 가까운 지하철역이 어디예요?|Where's the nearest subway station?
+눈이 많이 오는데 버스가 다니나요?|Are the buses running in this snow?
+뮤지컬 보려면 몇 시까지 가야 해요?|What time do we need to be at the theater for the show?
+이 표로 재입장할 수 있어요?|Can I get back in with this ticket?
+학생 할인 되나요?|Do you have a student discount?
+학생 할인 돼요?|Do you have a student discount?
+가방을 맡기고 싶은데요.|I'd like to check my bag, please.
+가방 맡길 수 있어요?|Can I leave my bag here?
+방에 수건이 부족해요.|We need more towels in our room.
+옆방이 너무 시끄러워요.|The room next door is too loud.
+변기가 막혔어요.|The toilet is clogged.
+카드가 방에 있는데 문이 잠겼어요.|I'm locked out. My key card is in the room.
+열쇠를 방에 두고 나왔어요.|I locked myself out of my room.
+와이파이가 자꾸 끊겨요.|The Wi-Fi keeps cutting out.
+와이파이가 안 돼요.|The Wi-Fi isn't working.
+히터가 안 돼요.|The heater isn't working.
+어제부터 배가 아프고 설사를 해요.|I've had a stomachache and diarrhea since yesterday.
+설사를 해요.|I have diarrhea.
+토했어요.|I threw up.
+토할 것 같아요.|I feel like I'm going to throw up.
+머리가 어지럽고 토할 것 같아요.|I feel dizzy, and I think I'm going to throw up.
+어지러워요.|I feel dizzy.
+발목을 삐었어요.|I sprained my ankle.
+손을 베었어요.|I cut my hand.
+감기에 걸린 것 같아요.|I think I have a cold.
+비행기가 늦어져서 환승을 못 했어요.|My flight was delayed, so I missed my connection.
+휴대폰 배터리가 거의 없어요.|My phone is almost dead.
+휴대폰 충전할 수 있어요?|Is there somewhere I can charge my phone?
+부모님께 전화해야 해요.|I need to call my parents.
+영수증은 안 주셔도 돼요.|I don't need a receipt, thanks.
+이거 선물용으로 포장해 주세요.|Could you gift-wrap this, please?
+괜찮아요, 그냥 구경하는 거예요.|I'm okay, just looking. Thanks.
+죄송한데 영어를 잘 못해요.|Sorry, my English isn't very good.
+잘 모르겠어요.|I'm not sure.
+못 알아들었어요.|Sorry, I didn't catch that.
+이해했어요.|I understand.
+뭐라고 하셨어요?|Sorry, what did you say?
+버스가 너무 늦게 와요.|The bus is taking so long.
+먼저 하세요.|Go ahead.
+지나갈게요.|Excuse me, coming through.
+맛있게 먹었어요.|That was delicious, thank you.
+좋은 하루 보내세요.|Have a good day!
+다 먹었어요.|We're all done, thanks.
+아직 먹고 있어요.|We're still eating.
+잔돈은 가지세요.|Keep the change.
+계산이 잘못된 것 같아요.|I think there's a mistake on the bill.
+이건 제 것이 아니에요.|This isn't mine.
+이거 떨어뜨리셨어요.|You dropped this.
+몇 층이에요?|What floor is it on?
+엘리베이터가 어디예요?|Where's the elevator?
+출구가 어디예요?|Where's the exit?
+표는 어디서 사요?|Where do I buy tickets?
+한 장 주세요.|One ticket, please.
+두 장 주세요.|Two tickets, please.`.split('\n').map(x=>x.split('|')));
+TME.push(...`Do you want fries with that|감자튀김도 드릴까요?
+Put your laptop in the bin|노트북은 바구니에 넣어 주세요.
+Take off your shoes|신발을 벗어 주세요.
+Put everything in the bin|소지품은 모두 바구니에 넣어 주세요.
+That seat's taken|그 자리는 주인이 있어요.
+This seat is taken|이 자리는 주인이 있어요.
+It didn't go through|결제가 안 됐어요.
+We're cash only|현금만 받아요.
+It's cash only|현금만 받아요.
+Are you in line|줄 서 계신 거예요?
+Are you guys in line|줄 서 계신 거예요?
+Are you waiting in line|줄 서 계신 거예요?
+You're gonna want to take the uptown train|업타운 방향 열차를 타시면 돼요.
+You want the uptown train|업타운 방향 열차를 타시면 돼요.
+You want the downtown train|다운타운 방향 열차를 타시면 돼요.
+Do you want your receipt in the bag|영수증은 봉투에 넣어 드릴까요?
+Receipt in the bag|영수증은 봉투에 넣어 드릴까요?
+Do you want a receipt|영수증 드릴까요?
+Would you like a receipt|영수증 드릴까요?
+We're out of the medium|미디엄 사이즈는 다 나갔어요.
+We're out of that|그건 다 떨어졌어요.
+We're sold out|다 팔렸어요.
+I can check in the back|창고에 있는지 볼게요.
+Let me check in the back|창고에 있는지 볼게요.
+It's two blocks down, on your left|두 블록 내려가면 왼쪽에 있어요.
+You can't miss it|바로 보여요.
+It's right around the corner|모퉁이만 돌면 바로 있어요.
+Can I get a name for the order|주문하신 분 이름이 어떻게 되세요?
+Keep the change|잔돈은 가지세요.
+Your table will be ready in about N minutes|N분쯤 뒤에 자리가 나요.
+It'll be about N minutes|N분쯤 걸려요.
+It'll be about a N minute wait|N분쯤 기다리셔야 해요.
+You can't sit here|여기는 앉으시면 안 돼요.
+This section is reserved|이쪽은 예약석이에요.
+This table is reserved|이 자리는 예약석이에요.
+The elevator's out of order|엘리베이터가 고장 났어요.
+It's out of order|고장 났어요.
+You'll have to take the stairs|계단으로 가셔야 해요.
+Are your parents with you|부모님이 같이 계세요?
+Do you need help finding something|찾으시는 게 있으세요?
+Can I help you find something|찾으시는 게 있으세요?
+Are you finding everything okay|찾으시는 건 다 찾으셨어요?
+Did you find everything okay|찾으시던 건 다 찾으셨어요?
+The train's running express|이 열차는 급행으로 가요.
+It won't stop at N Street|N번가에는 안 서요.
+You'll have to check that bag|그 가방은 맡기셔야 해요.
+You'll have to check that bag before you go in|들어가기 전에 그 가방은 맡기셔야 해요.
+You need to check your bag|가방은 맡기셔야 해요.
+Somebody will be up in a few minutes with more towels|곧 직원이 수건을 더 가져다드릴 거예요.
+Somebody will be right up|곧 직원이 올라갈 거예요.
+Stand behind the yellow line|노란 선 뒤로 물러서 주세요.
+Did you pack this bag yourself|이 가방은 직접 싸셨어요?
+How long have you had the fever|열이 난 지 얼마나 됐어요?
+How long have you been feeling this way|언제부터 그러셨어요?
+You should put some ice on it|얼음찜질을 하세요.
+Stay off your feet|되도록 걷지 말고 쉬세요.
+No food or drinks past this point|여기부터는 음식과 음료를 가지고 들어갈 수 없어요.
+No food or drinks inside|안에는 음식과 음료를 가지고 들어갈 수 없어요.
+I'm gonna need to see some ID|신분증을 보여 주세요.
+Can I see some ID|신분증을 보여 주세요.
+The kitchen closes in N minutes|주방은 N분 뒤에 닫아요.
+Last call|마지막 주문 받을게요.
+Would you like to round up for charity|거스름돈을 기부하시겠어요? 안 하셔도 돼요.
+Would you like to round up|거스름돈을 기부하시겠어요? 안 하셔도 돼요.
+Hang on a sec|잠깐만요.
+Hold on a second|잠깐만요.
+I'll be right with you|금방 갈게요.
+I'll be right back|금방 올게요.
+You guys have a good one|좋은 하루 보내세요.
+Have a good one|좋은 하루 보내세요.
+You're all set|다 됐어요.
+No worries|괜찮아요.
+Step aside|옆으로 비켜 주세요.
+Watch your step|발밑을 조심하세요.
+Next in line|다음 분이요.
+Next please|다음 분이요.
+Tap your card here|여기에 카드를 대 주세요.
+Go ahead and tap|카드를 대 주세요.
+Do you have a rewards number|회원 번호 있으세요? 없으면 없다고 하시면 돼요.
+Are you a member|회원이세요?
+For here or to go|여기서 드세요, 가져가세요?
+How many in your party|몇 분이세요?
+Are you still working on that|아직 드시는 중이세요?
+Can I take this away|이거 치워 드릴까요?
+Any allergies|알레르기 있으세요?
+Do you have any allergies|알레르기 있으세요?`.split('\n').map(x=>x.split('|')));
 const $=i=>document.getElementById(i),LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('tr.'+k));localStorage.setItem('tr.'+k,JSON.stringify(v));}catch(_){return null;}};
 const HF='https://huggingface.co/';
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const ED=/^(en|zh)$/.test(LS('ed'))?LS('ed'):/[?&]en\b/.test(location.search)?'en':/[?&]zh\b/.test(location.search)?'zh':IOS?'en':'zh',LITE=ED==='zh'&&IOS;// 아이폰 중국판은 큰 번역 엔진 없이 확인된 문장만 쓴다
 const MTF=[['ko-en.model',43977787],['ko-en.lexicalShortlist',8617516],['ko-en.vocab',1410063],['en-ko.model',43849787],['en-ko.lexicalShortlist',6449612],['en-ko.srcVocab',791280],['en-ko.trgVocab',815353]].map(([n,z])=>({name:'mt_'+n,size:z,url:new URL('mt/'+n,location.href.split('?')[0]).href}));
 const HYQ={name:'hymt3_q4.gguf',size:1348432160,url:HF+'tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf',...window.TEST_HY};
+// 영어판의 큰 엔진. 없거나 휴대폰이 버거워하면 가벼운 엔진(MTF)으로 돈다
+const PLQ={name:'plamo3_08b_q4.gguf',size:573126848,opt:true,url:HF+'pfnet/plamo-3-translate-0.8b-GGUF/resolve/437115d67f543bcf630eac1cdc0735f8cdee4b2e/plamo-3-translate-0.8b-Q4_K_M.gguf',...window.TEST_PL};
 const FILES=window.TEST_FILES||[
  {name:'sv_q4.onnx',size:150763429,url:HF+'onnx-community/SenseVoiceSmall-ONNX/resolve/4467dde565bc7156c181252ad1d22e09a2b9991a/onnx/model_q4.onnx'},
- ...(ED==='en'?MTF:LITE?[]:[HYQ])];
+ ...(ED==='en'?[...MTF,PLQ]:LITE?[]:[HYQ])];
 const S={other:ED==='en'?'en':LS('other')==='yue'?'yue':'zh',ptt2:LS('ptt2')??false,usd:LS('usd')||1327,spk:LS('spk')??false,ns:LS('ns')??false,cny:LS('cny')||199,hkd:LS('hkd')||169,gpu:LS('gpu')||'auto',flip:LS('flip')??true,mic:LS('mic')||'',vo:LS('vo')||{},rate:LS('rate')||1};
 const WEB=/^https?:$/.test(location.protocol),ALLZ=Object.values(PH).flat(),ALLE=Object.values(PHE).flat();ALLZ.forEach((p,i)=>p.i=i);ALLE.forEach(p=>p.en=true);
 let ALL=ALLZ,PHX=PH;const pickPH=()=>{const e=S.other==='en';ALL=e?ALLE:ALLZ;PHX=e?PHE:PH;};pickPH();
@@ -264,7 +463,8 @@ let asr=null,vadW=null,LLM=null,native={},ready=false,loading=false,eng={};
 const call=(w,m,tr)=>new Promise((ok,no)=>{const id=m.id=++call.n;const h=e=>{if(e.data.op==='err'&&(e.data.id===id||e.data.id===undefined)){w.removeEventListener('message',h);no(new Error(e.data.msg));}else if(e.data.op!=='vad'&&(e.data.id===id||e.data.op==='ready')){w.removeEventListener('message',h);ok(e.data);}};w.addEventListener('message',h);w.onerror=e=>no(new Error(e.message||'엔진 오류'));w.postMessage(m,tr||[]);});call.n=0;
 const opfs=async n=>{const d=await navigator.storage.getDirectory();let h;try{h=await d.getFileHandle(n);}catch(x){h=await d.getFileHandle(n+'.part');}return h.getFile();};
 // 실행에 쓰는 파일. 내용 해시를 확인해 하나씩 저장하고, 끊기면 그 파일만 다시 받는다
-const EN=Object.keys(ENG).filter(p=>ED==='en'?!/wllama|aud/.test(p):!(LITE?/\/mt|wllama/:/\/mt/).test(p)),ekeyU=p=>new URL(p+'?h='+ENG[p][0],location.href.split(/[?#]/)[0]).href;
+const EN=Object.keys(ENG).filter(p=>ED==='en'?!/aud/.test(p):!(LITE?/\/mt|wllama/:/\/mt/).test(p)),ekeyU=p=>new URL(p+'?h='+ENG[p][0],location.href.split(/[?#]/)[0]).href;
+const OPT=p=>ED==='en'&&/wllama/.test(p),must=(h,he)=>h.every((x,i)=>x||FILES[i].opt)&&he.every((x,i)=>x||OPT(EN[i])),full2=(h,he)=>h.every(Boolean)&&he.every(Boolean);let plus=false;
 async function haveE(){try{const c=await caches.open('tr-eng'),o=[];for(const p of EN)o.push(!!await c.match(ekeyU(p)));return o;}catch(_){return EN.map(()=>false);}}
 async function getE(p,retry){for(let i=0;;i++){try{const r=await fetch(p,{cache:i?'reload':'no-cache'});if(!r.ok)throw new Error('서버 응답 '+r.status);const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==ENG[p][0])throw new Error('파일이 온전하지 않습니다');await(await caches.open('tr-eng')).put(ekeyU(p),new Response(b,{headers:{'content-type':r.headers.get('content-type')||'application/octet-stream'}}));return;}catch(x){if(x.name==='QuotaExceededError')throw new Error('저장 공간이 모자랍니다');if(i>=5)throw x;retry(x.message);await new Promise(r=>setTimeout(r,1500*(i+1)));}}}
 async function have(){const o=[];for(const f of FILES){try{o.push((await opfs(f.name)).size===f.size);}catch(_){o.push(false);}}return o;}
@@ -280,7 +480,13 @@ async function loadAll(){if(ready||loading)return;loading=true;const th=self.cro
   if(LITE||LS('mtbad'))eng={k:'확인된 문장만',ms:0};else{status('통역 엔진 준비 중 (10초 안팎)');LS('mttry',true);try{await loadLLM(th);LS('mtfail',0);}finally{LS('mttry',false);}}ready=true;draw();$('mtre').hidden=LITE||!LS('mtbad');status('준비됐습니다');$('mic').disabled=false;
  }catch(x){console.error(x);status('준비하지 못했습니다');$('i-me').className='info w';$('i-me').textContent='엔진을 켜지 못했습니다: '+x.message+' 여행 문장은 그대로 쓸 수 있습니다.';}
  loading=false;draw();}
-async function loadLLM(th){if(ED==='en'){const w=new Worker('engine/mt.js'),F={};for(const[n]of MTF.map(f=>[f.name.slice(3)])){const[k,x]=n.split('.');(F[k]??={})[x]=await(await opfs('mt_'+n)).arrayBuffer();}
+async function loadLLM(th){if(ED==='en'){
+  // 켜다가, 또는 쓰다가 화면이 꺼진 일이 두 번 이어지면 가벼운 엔진으로 돌아간다
+  if(LS('pltry')){LS('pltry',false);const n=(LS('plfail')||0)+1;LS('plfail',n);if(n>=2)LS('plbad',true);}
+  if(plus&&!LS('plbad'))try{LS('pltry',true);const{Wllama}=await import(abs('engine/wllama.js')),w=new Wllama({default:abs('engine/wllama.wasm')},{suppressNativeLog:true});await w.loadModel([await opfs(PLQ.name)],{n_ctx:512,n_threads:th,n_gpu_layers:0});LLM=w;LLM.pl=true;
+   await gen('화장실이 어디예요?','ko','en');const t=performance.now(),r=await gen('이 근처에 약국이 있어요?','ko','en');if(!/pharmac|drug/i.test(r))throw new Error('자체 시험 실패');eng={k:'정확한 엔진',ms:performance.now()-t};if(eng.ms>6000)throw new Error('너무 느림');plrun();return;
+  }catch(x){console.warn('pl',x);LS('pltry',false);try{LLM&&await LLM.exit();}catch(_){}LLM=null;}
+  const w=new Worker('engine/mt.js'),F={};for(const[n]of MTF.map(f=>[f.name.slice(3)])){const[k,x]=n.split('.');(F[k]??={})[x]=await(await opfs('mt_'+n)).arrayBuffer();}
   await call(w,{op:'init',wasm:await buf('engine/mt.wasm'),models:F});LLM={w,exit:async()=>w.terminate()};const t=performance.now(),r=await gen('이 근처에 약국이 있어요?','ko','en');if(!/[a-z]{3}/i.test(r))throw new Error('자체 시험 실패');eng={k:'가벼운 엔진',ms:performance.now()-t};return;}
 const{Wllama}=await import(abs('engine/wllama.js'));const blob=await opfs(FILES[1].name);
  const go=async g=>{const w=new Wllama({default:abs('engine/wllama.wasm')},{suppressNativeLog:true});await w.loadModel([blob],{n_ctx:1024,n_threads:th,...(g?{}:{n_gpu_layers:0})});LLM=w;
@@ -291,11 +497,15 @@ const{Wllama}=await import(abs('engine/wllama.js'));const blob=await opfs(FILES[
    if(S.gpu==='auto'&&eng.ms>3000){const a=eng;await LLM.exit();eng={k:'CPU',ms:await go(false)};if(eng.ms>a.ms){await LLM.exit();eng={k:'그래픽 칩',ms:await go(true)};}else LS('gpubad',true);}return;
   }catch(x){console.warn('gpu',x);LS('gputry',false);LS('gpubad',true);try{LLM&&await LLM.exit();}catch(_){}LLM=null;}
  eng={k:'CPU',ms:await go(false)};}
+// 앞에 떠 있는 동안만 표시를 남긴다. 그사이 꺼지면 다음에 열 때 알 수 있다
+function plrun(){const f=()=>{const v=document.visibilityState==='visible';LS('pltry',v);if(!v)LS('plfail',0);};f();document.addEventListener('visibilitychange',f);setTimeout(()=>LS('plfail',0),12e4);}
 const BG='【背景信息】\n韩国游客在深圳、香港、澳门旅行，正在和当地的店员、司机、酒店前台当面对话。译文要像当地人当面说话一样自然、口语化，礼貌适中，不要书面语，也不要过分客气。\n\n',KS='韩语译文每句话都用“해요”体，不要用半语。\n\n';
 // 번역하지 않고 원문을 되풀이하면 배경 설명 없이 한 번 더 시킨다
 async function gen(t,from,to,cb,sig){if(!LLM)throw new Error('번역 엔진 없음');
+ if(LLM.pl)return genP(t,from,to,cb,sig);
  if(LLM.w){const o=[];for(const x of sents(t)){if(sig?.aborted)throw new DOMException('','AbortError');const k=to==='ko'?gate(x)||tmEn2(x):null;o.push(k||fixEn((await call(LLM.w,{op:'tr',path:[from+'-'+to],text:x})).text.replace(/^./,c=>c.toUpperCase()),x));cb&&cb(to==='ko'?politeE(o.join(' ')):o.join(' '));}return to==='ko'?politeE(o.join(' ')):o.join(' ');}
  if(from==='en'){const o=sents(t).map(x=>gate(x)||tmEn2(x));if(o.every(Boolean))return o.join(' ');}const r=await gen1(t,from,to,cb,sig);const h=(r.match(/[가-힣]/g)||[]).length,bad=to==='ko'?!h:h>2;return bad&&!sig?.aborted?gen1(t,from,to,cb,sig,true):r;}
+async function genP(t,from,to,cb,sig){const o=[];for(const x of sents(t)){if(sig?.aborted)throw new DOMException('','AbortError');const k=to==='ko'?gate(x)||tmEn2(x):null;if(k){o.push(k);continue;}let s='';const fin=d=>to==='ko'?fixKo(politeE(d),x):d,st=await LLM.createCompletion({prompt:'<|plamo:tag|>dataset<|plamo:msg|>translation<|plamo:tag|>input<|plamo:key|>lang<|plamo:val|>'+from+'<|plamo:msg|>'+x.replace(/<\|/g,'')+'<|plamo:tag|>output<|plamo:key|>lang<|plamo:val|>'+to+'<|plamo:msg|>',max_tokens:Math.min(160,30+x.length*2),temperature:0,stream:true,cache_prompt:true,stop:['<|plamo:tag|>','<|plamo:bos|>'],abortSignal:sig});for await(const c of st){const d=c.choices?.[0]?.text;if(d){s+=d;cb&&cb([...o,s.trim()].join(' '));}}o.push(fin(s.trim()));}return o.join(' ');}
 async function gen1(t,from,to,cb,sig,bare){if(!LLM)throw new Error('번역 엔진 없음');const N={ko:'韩语',zh:'中文',yue:'粤语',en:'英语'};let src=t,tm0='';
  if(from==='ko'&&to!=='en'){const u=TERMS.filter(x=>t.includes(x[0]));if(u.length)tm0='参考下面的翻译：\n'+u.map(x=>x[0]+' 翻译成 '+x[1]).join('\n')+'\n\n';}else if(from==='zh'||from==='yue'){src=prep(t,from==='yue');const u=TERMZ.filter(x=>t.includes(x[0]));if(u.length)tm0='参考下面的翻译：\n'+u.map(x=>x[0]+' 翻译成 '+x[1]).join('\n')+'\n\n';}
  const st=await LLM.createChatCompletion({messages:[{role:'user',content:(bare?'':BG+(to==='ko'?KS:''))+tm0+`将以下文本翻译为${N[to]}，注意只需要输出翻译后的结果，不要额外解释：\n\n${src}`}],max_tokens:Math.min(200,40+t.length*2),temperature:0,stream:true,cache_prompt:true,stop:['\n\n'],abortSignal:sig});
@@ -310,11 +520,11 @@ function amount(zh,from){if(S.other==='en')return usd(zh).map(x=>'$'+x+' = 약 '
 async function interpret(t,who,o={}){const e={who,src:t,dst:'',o:S.other,at:Date.now(),done:false};const spec=o.spec;if(!spec){e.ab=new AbortController();o.sig=e.ab.signal;add(e);draw();}else e.ab=o.ab;
  const up=s=>{e.dst=s;if(turn.includes(e)||(seg&&seg.le===e))draw();};
  const p=who==='me'&&S.other!=='yue'&&match(t,ALL);
- const L0=who==='me'?(S.other==='zh'?TMK:S.other==='en'?TMKE:null):S.other!=='en'?TMZ:null,[tp,tv]=!p&&L0?tmFind(t,who==='me',L0):[],q=tp?fill(tp[1],tv):!p&&who==='me'&&S.other==='en'?tplEn(t):null,as=p?p[0]:who==='me'&&tp?fill(tp[0],tv):'';{const z=x=>norm(x).replace(/에요/g,'예요');if(as&&who==='me'&&z(as)!==z(t))e.as=as;}if(p){e.dst=p[1];if(!p.en)e.ph=p.i;e.ok=true;}else if(q){e.dst=S.other==='yue'?q.replace(/위안/g,'홍콩달러'):q;e.ok=true;}else e.pr=queue(()=>{if(o.sig?.aborted)throw new DOMException('','AbortError');return gen(t,who==='me'?'ko':S.other,who==='me'?S.other:'ko',up,o.sig);});
+ const L0=who==='me'?(S.other==='zh'?TMK:S.other==='en'?TMKE:null):S.other!=='en'?TMZ:null,[tp,tv]=!p&&L0?tmFind(t,who==='me',L0):[],q=tp?fill(tp[1],tv):!p&&who==='me'&&S.other==='en'?tplEn(t):null,as=p?p[0]:who==='me'&&tp?fill(tp[0],tv):'';{const z=x=>norm(x).replace(/에요/g,'예요');if(as&&who==='me'&&z(as)!==z(t))e.as=as;}if(p){e.dst=p[1];if(!p.en)e.ph=p.i;e.ok=true;}else if(q){e.dst=S.other==='yue'?q.replace(/위안/g,'홍콩달러'):q;e.ok=true;}else if(who==='you'&&S.other==='en'&&(e.h=sents(t).map(x=>gate(x)||tmEn2(x))).every(Boolean)){e.dst=e.h.join(' ');e.ok=true;}else e.pr=queue(()=>{if(o.sig?.aborted)throw new DOMException('','AbortError');return gen(t,who==='me'?'ko':S.other,who==='me'?S.other:'ko',up,o.sig);});
  e.fin=(async()=>{if(e.pr){const d=await e.pr;e.dst=who==='me'?d:S.other==='en'?politeE(d):polite(d);}e.done=true;const zh=who==='me'?e.dst:e.src;e.won=amount(S.other==='en'&&who==='you'?e.src+' '+e.dst:zh);e.miss=e.ok||S.other==='en'?[]:numMiss(e.src,e.dst,who==='me');if(turn.includes(e))draw();return e;})();e.fin.catch(x=>{if(x.name!=='AbortError'){e.err=x.message;e.done=true;if(who==='you')e.won=amount(S.other==='en'?e.src:e.src);if(turn.includes(e))draw();}});
  if(!spec)finish(e);return e;}
-async function back(e){if(e.back)return;e.back='…';const r=await queue(()=>gen(e.dst,e.o,'ko')).catch(()=>'');e.back=r||'확인하지 못했습니다';if(turn.includes(e))draw();}
-async function finish(e){add(e);draw();try{await e.fin;}catch(_){return;}if(e.dead)return;if(e.who==='me'&&!e.ok&&LLM&&LLM.w)back(e);log.push({who:e.who,src:e.src,dst:e.dst,o:e.o,at:e.at,ph:e.ph,won:e.won});log=log.slice(-200);LS('log',log);
+async function back(e){if(e.back)return;e.back='…';const r=await queue(()=>seg||now!==e?'':gen(e.dst,e.o,'ko')).catch(()=>'');e.back=r||'';if(now===e&&!r)$('x-me').dataset.k='';if(turn.includes(e))draw();}
+async function finish(e){add(e);draw();try{await e.fin;}catch(_){return;}if(e.dead)return;if(e.who==='me'&&!e.ok&&LLM&&ED==='en')back(e);log.push({who:e.who,src:e.src,dst:e.dst,o:e.o,at:e.at,ph:e.ph,won:e.won});log=log.slice(-200);LS('log',log);
  if(e.who==='you'){if(ear())sayEar(e.dst);}else if(S.spk&&!ear())await sayItem(e);}
 const sayItem=e=>e.who==='me'?(e.o!=='en'&&AUD&&AUD[e.dst]?playPh({1:e.dst}):say(e.dst,OL[e.o].h)):say(e.src,OL[e.o].h);
 /* ---------- 듣기 ---------- */
@@ -376,28 +586,34 @@ function fresh(){stopSay();if(seg){kill(seg);seg.dead=true;seg=null;}if(last){la
 /* ---------- 화면 ---------- */
 const fit=(n,t)=>n.className='big'+(t.length>90?' s':t.length>45?' m':'');
 function draw(){const o=OL[S.other],sg=seg||(last&&!last.dead?last:null),L=sg&&(sg.live||(sg===seg&&last&&!last.dead&&last.who===seg.who&&last.live)),ld=sg?(sg.le&&sg.le.dst)||sg.ld||'':'',hold=!!(sg&&sg.hold&&sg.who==='me'),T=hold?[]:turn,e=now,you=$('t-you'),me=$('t-me'),pn=performance.now();
- $('you').classList.toggle('flip',S.flip);$('b-flip').setAttribute('aria-pressed',S.flip);const m=$('mic');m.textContent=!WEB?'여행 문장 보기':!ready?(has===false?(NEEDH?'준비 탭에서 홈 화면에 추가하기':'준비 탭에서 엔진 내려받기'):'엔진 여는 중'):!on?(opening?'마이크 켜는 중':'통역 시작'):held&&hw==='me'?(S.ptt2?'끝나면 떼기':'듣고 있습니다. 끝나면 떼세요'):S.ptt2?'내 말':'누르고 말하기';$('mic2').hidden=!on||!S.ptt2;$('mic2').firstChild.textContent=held&&hw==='you'?'끝나면 떼기':'상대 말';$('mic2').lastChild.textContent=S.other==='en'?'Hold to talk':S.other==='yue'?'按住講':'按住说话';$('lite').hidden=!ready||!!LLM;$('lite-t').textContent=LITE?'가벼운 중국판: 확인된 문장만 통역합니다':'번역 엔진이 꺼져 확인된 문장만 통역합니다';$('lite-b').hidden=LITE;$('b-spk').hidden=playing||!!pend;$('b-stop').hidden=!playing&&!pend;$('b-spk').textContent=S.spk?'내 말 소리 켬':'내 말 소리 끔';$('b-spk').setAttribute('aria-pressed',S.spk);m.classList.toggle('idle',!on);$('b-off').hidden=!on;$('lvb').hidden=!on;
+ $('you').classList.toggle('flip',S.flip);$('b-flip').setAttribute('aria-pressed',S.flip);const m=$('mic');m.textContent=!WEB?'여행 문장 보기':!ready?(has===false?(NEEDH?'준비 탭에서 홈 화면에 추가하기':'준비 탭에서 엔진 내려받기'):'엔진 여는 중'):!on?(opening?'마이크 켜는 중':'통역 시작'):held&&hw==='me'?(S.ptt2?'끝나면 떼기':'듣고 있습니다. 끝나면 떼세요'):S.ptt2?'내 말':'누르고 말하기';$('mic2').hidden=!on||!S.ptt2;$('mic2').firstChild.textContent=held&&hw==='you'?'끝나면 떼기':'상대 말';$('mic2').lastChild.textContent=S.other==='en'?'Hold to talk':S.other==='yue'?'按住講':'按住说话';const up=ED==='en'&&ready&&LLM&&!LLM.pl;$('lite').hidden=!ready||!!LLM&&!up;$('lite-b').textContent=up&&!plus?'받기':'다시 켜기';$('lite-t').textContent=up?(plus?'가벼운 번역 엔진으로 돌고 있습니다':'더 자연스러운 영어 번역 엔진이 나왔습니다 (0.6GB)'):LITE?'가벼운 중국판: 확인된 문장만 통역합니다':'번역 엔진이 꺼져 확인된 문장만 통역합니다';$('lite-b').hidden=LITE;$('b-spk').hidden=playing||!!pend;$('b-stop').hidden=!playing&&!pend;$('b-spk').textContent=S.spk?'내 말 소리 켬':'내 말 소리 끔';$('b-spk').setAttribute('aria-pressed',S.spk);m.classList.toggle('idle',!on);$('b-off').hidden=!on;$('lvb').hidden=!on;
  $('b-can').disabled=!seg&&!last&&!turn.length;$('b-new').disabled=!turn.length&&!seg;$('b-ear').setAttribute('aria-pressed',ear());$('b-ear').textContent=ear()?'이어폰 켬':'이어폰 끔';
  you.lang=o.h;$('s-you').lang=o.h;const hear=!!seg&&!hold;$('d-you').className='dot'+(on&&(S.ptt2?held&&hw==='you':!held)?' on':'');$('d-me').className='dot'+(held&&hw==='me'?' on':'');
  const busyT=!!last||(now&&!now.done);$('s-you').textContent=miss>pn?o.miss:hear?o.hear:hold?(S.other==='en'?'Korean is being interpreted':'对方正在说韩语'):busyT?o.tr:on?o.say:(S.other==='en'?'Korean interpreter':'韩语翻译');
- if(ready)$('s-me').textContent=held&&hw==='me'?'내 말을 듣고 있습니다':hear?'상대 말을 듣고 있습니다':busyT?'통역하는 중':playing?'소리 내는 중':on?(S.ptt2?'말할 사람의 단추를 누르세요':'상대 말을 기다립니다'):'준비됐습니다. 통역 시작을 누르세요';
+ if(ready)$('s-me').textContent=held&&hw==='me'?'내 말을 듣고 있습니다':hear?'상대 말을 듣고 있습니다':busyT?'통역하는 중':playing?'소리 내는 중':on?(S.ptt2?'누르고 말하세요':'상대 말을 기다립니다'):'준비됐습니다';
+ $('me').firstElementChild.dataset.s=held&&hw==='me'?'me':hear?'you':busyT?'tr':'';$('you').firstElementChild.dataset.s=hear?'you':'';
+ {const b=$('bd'),v=e&&e.done&&!e.err&&!seg;b.hidden=!v;if(v){b.textContent=e.ok?'확인된 문장':'기계 번역';b.className='bd'+(e.ok?' ok':'');}}
+ $('me').classList.toggle('w',!!(e&&e.who==='me'&&e.done&&!seg));$('sit').hidden=on||!!turn.length||!!seg||!!last;
  // 확정된 글은 진하게, 아직 바뀔 수 있는 글은 흐리게 뒤에 붙인다
  const put=(n,t,live)=>{const c=[];if(t)c.push(t);if(live)c.push(el('span',{className:'lv2'},(t?' ':'')+live));n.replaceChildren(...c);fit(n,t+(live||''));n.scrollTop=1e6;};
  const w=hold?'me':sg&&L?'you':T[0]?.who,A=w==='me'?me:you,B=w==='me'?you:me,keep=sg&&T[0]&&T[0].who!==w?[]:T;
  if(w&&(L||keep.length)){put(A,join(keep.map(x=>x.src)),L&&L.t);put(B,join(keep.filter(x=>x.done).map(x=>x.dst)),join([...keep.filter(x=>!x.done).map(x=>x.dst||'…'),L?ld||'…':'']));}
  else if(hold){put(me,'','말씀하세요');put(you,'','…');}
- else{you.replaceChildren(el('span',{className:'ph'},o.ph));me.replaceChildren(el('span',{className:'ph'},!ready?(WEB?'처음 한 번 "준비" 탭에서 엔진을 내려받아야 합니다.':'이 파일로는 "여행 문장"만 쓸 수 있습니다. 말하기 통역은 설치 주소로 열어야 합니다.'):on?(S.ptt2?'내가 말할 때는 "내 말", 상대가 말할 때는 "상대 말"을 누르고 있으세요.':'듣고 있습니다. 상대가 말하면 여기에 한국어가 나옵니다. 내가 말할 때만 아래 단추를 누르세요.'):'통역 시작을 한 번 누르면 상대 말을 계속 듣습니다. 내가 말할 때만 단추를 누르고, 떼면 다시 상대 말을 듣습니다.'));fit(you,'');fit(me,'');}
+ else{you.replaceChildren(el('span',{className:'ph'},o.ph));me.replaceChildren(el('span',{className:'ph'},!ready?(WEB?'처음 한 번 "준비" 탭에서 엔진을 내려받아야 합니다.':'이 파일로는 "여행 문장"만 쓸 수 있습니다. 말하기 통역은 설치 주소로 열어야 합니다.'):on?(S.ptt2?'내가 말할 때는 "내 말", 상대가 말할 때는 "상대 말"을 누르고 있으세요.':'듣고 있습니다. 상대가 말하면 여기에 한국어가 나옵니다. 내가 말할 때만 아래 단추를 누르세요.'):'바로 보여 줄 말 고르기'));fit(you,'');fit(me,'');}
  const i=$('i-me');if(nt&&nt.till>pn){i.className='info'+(nt.w?' w':'');i.textContent=nt.t;}else if(e&&e.done&&!seg){const ms=e.miss?.length?'숫자를 다시 확인하세요: '+e.miss.join(', '):'';i.className='info'+(ms||e.err||e.low?' w':'');i.textContent=e.err?(e.won?e.won+' / ':'')+(LLM?'통역하지 못했습니다. 다시 말해 주세요.':'확인된 문장이 아니라 통역하지 못했습니다. 여행 문장에서 골라 주세요.'):[e.as?'이 문장으로 통역: '+e.as:'',e.back?'상대에게는 이렇게 읽힙니다: '+e.back:'',e.won,ms,e.low?'잘못 들었을 수 있습니다. 글을 확인하세요.':''].filter(Boolean).join(' / ');}else i.textContent='';
- const x=$('x-me');const key=seg?'-':e&&e.done&&!e.err?e.at+e.who:on||ready?'q':'-';if(x.dataset.k===key)return;x.dataset.k=key;x.replaceChildren();
+ const x=$('x-me'),nr=$('n-me');const key=seg?'-':e&&e.done&&!e.err?e.at+e.who:on?'q':'-';if(x.dataset.k===key)return;x.dataset.k=key;x.replaceChildren();nr.replaceChildren();
  if(key==='-')return;if(key==='q'){for(const k of['천천히 짧게 말씀해 주세요.','다시 한번 말씀해 주세요.','여기에 써 주세요.']){const p=ALL.find(p=>p[0]===k);p&&x.append(el('button',{className:'chip',on:()=>full(p[1],p[0],OL[S.other].h)},{천:'천천히',다:'다시 한번',여:'써 달라고'}[k[0]]));}return;}
- if(e.who==='me'){x.append(el('button',{className:'chip',on:()=>sayItem(e)},'소리로 들려주기'),el('button',{className:'chip',on:()=>full(e.dst,e.src,OL[e.o].h)},'크게'),el('button',{className:'chip',on:()=>{typing(true);$('ti').value=e.src;$('ti').focus();}},'고쳐 쓰기'));if(!e.ok&&!e.back&&LLM&&!LLM.w)x.append(el('button',{className:'chip',on:async ev=>{const b=ev.target;b.disabled=true;b.textContent='확인 중';await back(e);b.remove();}},'뜻 확인'));}
- else x.append(el('button',{className:'chip',on:()=>say(join(turn.map(t=>t.dst)),'ko-KR')},'소리로 듣기'),el('button',{className:'chip',on:()=>{const p=ALL.find(p=>p[0]==='다시 한번 말씀해 주세요.');full(p[1],p[0],OL[S.other].h);}},'다시 한번'));}
+ const odd=()=>el('button',{className:'chip','aria-pressed':!!e.bad,on:ev=>{e.bad=!e.bad;ev.target.textContent=e.bad?'표시함':'이상함';const l=log.find(z=>z.at===e.at);if(l){l.bad=e.bad;LS('log',log);}}},e.bad?'표시함':'이상함');
+ if(e.who==='me'){const nl=e.ok?[]:near(e.src);if(nl.length)nr.append(el('span',{},'이 말인가요?'),...nl.map(k=>el('button',{className:'chip',on:()=>{cancel();nt=null;interpret(k,'me');}},k)));const rp=rpFor(e.as||e.src);x.append(...(rp?[el('button',{className:'chip go',on:()=>full(e.dst,e.src,OL[e.o].h,rp)},'답 누르게 하기')]:[]),el('button',{className:'chip',on:()=>full(e.dst,e.src,OL[e.o].h)},'크게'),el('button',{className:'chip',on:()=>sayItem(e)},'소리'),el('button',{className:'chip',on:()=>{typing(true);$('ti').value=e.src;$('ti').focus();}},'고쳐 쓰기'));if(!e.ok&&!e.back&&LLM&&ED!=='en')x.append(el('button',{className:'chip',on:async ev=>{const b=ev.target;b.disabled=true;b.textContent='확인 중';await back(e);b.remove();}},'뜻 확인'));if(!e.ok)x.append(odd());}
+ else x.append(el('button',{className:'chip',on:()=>say(join(turn.map(t=>t.dst)),'ko-KR')},'소리로 듣기'),el('button',{className:'chip',on:()=>{const p=ALL.find(p=>p[0]==='다시 한번 말씀해 주세요.');full(p[1],p[0],OL[S.other].h);}},'다시 한번'),...(e.ok?[]:[odd()]));}
+// 같은 말은 아니지만 가까운 확인 문장. 숫자가 든 꼴은 빼고 둘까지
+function near(t){const L=[...ALL,...(S.other==='en'?TMKE:S.other==='zh'?TMK:[])].filter(p=>!/N/.test(p[0])),o=[],seen=new Set();const W=s=>s.replace(/[.,!?~]/g,' ').split(/\s+/).filter(w=>w&&!/^(좀|저|제|이|그|저희|여기|혹시|있어요|주세요|돼요|싶어요|어디예요|얼마예요|뭐예요|수|해|주실|있을까요|있나요)$/.test(w)).map(w=>w.length>2?w.slice(0,2):w.replace(/[이가은는을를]$/,'')||w),A=W(t);for(const p of L){const B=W(p[0]),c=A.filter(x=>B.includes(x)).length;if(!c||c/Math.max(A.length,B.length)<.6)continue;const s=sim(p[0],t);if(s>.5&&!seen.has(p[1])){seen.add(p[1]);o.push([s,p[0]]);}}return o.sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);}
 function typing(v){$('typ').hidden=!v;$('b-typ').setAttribute('aria-pressed',v);}
 function full(zh,ko,h,rp){const f=$('full');f.hidden=false;const t=el('div',{className:'t'+(zh.length>24?' l':''),lang:h||'zh-CN'},zh),a=el('div',{className:'ans','aria-live':'polite'}),g=el('div',{className:'rp'});
- const res=(z,k)=>{a.textContent='상대 답: '+k;say(k,'ko-KR');};
- if(rp==='num'){g.classList.add('n');let v='';const d=()=>{a.textContent=v?'상대가 찍은 값: '+v+(S.other==='yue'?'홍콩달러/파타카':'위안')+' = 약 '+Math.round(v*(S.other==='yue'?S.hkd:S.cny)).toLocaleString()+'원':'';};for(const k of['1','2','3','⌫','4','5','6','0','7','8','9','.'])g.append(el('button',{on:()=>{v=k==='⌫'?v.slice(0,-1):(v+k).replace(/^(\d{6}).+|(\..*)\./,'$1$2').slice(0,8);d();},'aria-label':k==='⌫'?'지우기':k},k==='⌫'?'删':k));}
- else if(rp)for(const[z,k]of RP[rp])g.append(el('button',{lang:'zh-CN',on:()=>res(z,k)},z,el('small',{lang:'ko'},k)));
- f.replaceChildren(el('div',{className:'k'},ko),t,a,...(rp?[el('div',{lang:'zh-CN',className:'k'},rp==='num'?'请输入价格':'请点一下回答'),g]:[]),el('div',{className:'two'},el('button',{className:'sec',on:()=>{const p=ALL.find(p=>p[1]===zh);p?playPh(p):say(zh,h);}},'소리 내기'),el('button',{className:'pri',on:()=>{stopSay();f.hidden=true;history.state?.f&&history.back();}},'닫기')));history.pushState({f:1},'');}
+ const en=S.other==='en',res=(z,k)=>{a.textContent='상대 답: '+k;if(ear())say(k,'ko-KR');};
+ if(/^(num|clk|no)$/.test(rp)){g.classList.add('n');let v='';const d=()=>{a.textContent=!v?'':rp==='clk'?'상대가 찍은 시각: '+v:rp==='no'?'상대가 찍은 번호: '+v:'상대가 찍은 값: '+v+(en?'달러':S.other==='yue'?'홍콩달러/파타카':'위안')+' = 약 '+Math.round(v*(en?S.usd:S.other==='yue'?S.hkd:S.cny)).toLocaleString()+'원';};for(const k of['1','2','3','⌫','4','5','6','0','7','8','9',rp==='clk'?':':'.'])g.append(el('button',{on:()=>{v=k==='⌫'?v.slice(0,-1):(v+k).replace(/^(\d{6}).+|(\..*)\.|(:.*):/,'$1$2$3').slice(0,8);d();},'aria-label':k==='⌫'?'지우기':k},k==='⌫'?(en?'Del':'删'):k));}
+ else if(rp)for(const[z,k]of(en?RPE:RP)[rp])g.append(el('button',{lang:h||'zh-CN',on:()=>res(z,k)},z,el('small',{lang:'ko'},k)));
+ f.replaceChildren(el('div',{className:'k'},ko),t,a,...(rp?[el('div',{lang:h||'zh-CN',className:'k'},en?({num:'Please enter the price',clk:'Please enter the time',no:'Please enter the number'}[rp]||'Please tap your answer'):({num:'请输入价格',clk:'请输入时间',no:'请输入号码'}[rp]||'请点一下回答')),g]:[]),el('div',{className:'two'},el('button',{className:'sec',on:()=>{const p=ALL.find(p=>p[1]===zh);p?playPh(p):say(zh,h);}},'소리 내기'),el('button',{className:'pri',on:()=>{stopSay();f.hidden=true;history.state?.f&&history.back();}},'닫기')));history.pushState({f:1},'');}
 onpopstate=()=>{$('full').hidden=true;};
 let cat='바로 쓰기',nk='';const quick=()=>(S.other==='en'?QKE:QK).map(k=>ALL.find(p=>p[0]===k));
 function npad(){const d=el('div',{className:'ans'}),cur=()=>S.other==='yue'?'홍콩달러/파타카':'위안',sh=()=>{d.textContent=nk?nk+' ('+cur()+'이면 약 '+Math.round(nk*(S.other==='yue'?S.hkd:S.cny)).toLocaleString()+'원)':'숫자를 누르고 문장을 고르세요';};sh();
@@ -408,30 +624,31 @@ function places(){const l=LS('places')||[],sv=x=>{LS('places',x);phr();},en=S.ot
   el('div',{className:'card'},el('h2',{},'장소 넣기'),el('p',{},'호텔, 터미널, 공항을 미리 넣어 두면 크게 보여 줄 수 있습니다. 이 휴대폰에만 저장됩니다.'),n,z,m,el('button',{className:'pri',on:()=>{const a=n.value.trim(),b=z.value.trim();if(!a||!b){m.textContent='이름과 주소를 모두 넣어 주세요.';return;}sv([...l,[a.slice(0,40),b.slice(0,300)]]);}},'저장'))];}
 function phr(){const q=$('q').value.trim(),c=$('cats');c.replaceChildren(...['바로 쓰기','내 장소',...Object.keys(PHX)].map(k=>el('button',{className:'chip','aria-pressed':!q&&k===cat,on:()=>{cat=k;$('q').value='';phr();}},k)));const l=q?ALL.filter(p=>p[0].includes(q)||p[1].includes(q)||sim(p[0],q)>.5):cat==='바로 쓰기'||!PHX[cat]?quick():PHX[cat];
  if(!q&&cat==='내 장소'){$('plist').replaceChildren(...places());return;}
- $('plist').replaceChildren(...(!q&&S.other!=='en'&&/바로 쓰기|쇼핑/.test(cat)?[npad()]:[]),...(l.length?l.map(p=>el('button',{className:'row',on:()=>{full(p[1],p[0],p.en?'en-US':'zh-CN',p[2]&&RP[p[2]]==='num'?'num':p[2]);playPh(p);}},p[0],el('small',{lang:p.en?'en':'zh-CN'},p[1]))):[el('p',{},'맞는 문장이 없습니다. 통역 탭에서 말하거나 글로 써 보세요.')]));}
-function logs(){$('log').replaceChildren(...(log.length?[...log].reverse().map(e=>e.sep?el('p',{className:'sep'},'여기까지 지난 대화'):el('button',{className:'row',on:()=>{const z=e.who==='me'?e.dst:e.src,k=e.who==='me'?e.src:e.dst;full(z,k,OL[e.o].h);}},(e.who==='me'?'나: ':'상대: ')+(e.who==='me'?e.src:e.dst),el('small',{lang:OL[e.o].h},e.who==='me'?e.dst:e.src),...(e.won?[el('small',{},e.won)]:[]))):[el('p',{},'아직 통역한 말이 없습니다.')]),...(log.length?[el('button',{className:'sec',on:ev=>{const b=ev.target;if(!b.dataset.c){b.dataset.c=1;b.textContent='한 번 더 누르면 모두 지웁니다';return;}log=[];LS('log',log);logs();}},'기록 지우기')]:[]));}
+ $('plist').replaceChildren(...(!q&&S.other!=='en'&&/바로 쓰기|쇼핑/.test(cat)?[npad()]:[]),...(l.length?l.map(p=>el('button',{className:'row',on:()=>{full(p[1],p[0],p.en?'en-US':'zh-CN',p[2]?(RP[p[2]]==='num'?'num':p[2]):rpFor(p[0]));playPh(p);}},p[0],el('small',{lang:p.en?'en':'zh-CN'},p[1]))):[el('p',{},'맞는 문장이 없습니다. 통역 탭에서 말하거나 글로 써 보세요.')]));}
+function logs(){const bad=log.filter(x=>x.bad);$('log').replaceChildren(...(bad.length?[el('button',{className:'pri',style:'margin:0 0 10px',on:async ev=>{const s=bad.map(x=>(x.who==='me'?'나: ':'상대: ')+x.src+'\n통역: '+x.dst).join('\n\n');try{await navigator.clipboard.writeText(s);ev.target.textContent='복사했습니다. 대화에 붙여 보내 주세요';}catch(_){ev.target.textContent='복사하지 못했습니다';}}},'이상하다고 표시한 통역 '+bad.length+'개 복사')]:[]),...(log.length?[...log].reverse().map(e=>e.sep?el('p',{className:'sep'},'여기까지 지난 대화'):el('button',{className:'row',on:()=>{const z=e.who==='me'?e.dst:e.src,k=e.who==='me'?e.src:e.dst;full(z,k,OL[e.o].h);}},(e.bad?'[이상함] ':'')+(e.who==='me'?'나: ':'상대: ')+(e.who==='me'?e.src:e.dst),el('small',{lang:OL[e.o].h},e.who==='me'?e.dst:e.src),...(e.won?[el('small',{},e.won)]:[]))):[el('p',{},'아직 통역한 말이 없습니다.')]),...(log.length?[el('button',{className:'sec',on:ev=>{const b=ev.target;if(!b.dataset.c){b.dataset.c=1;b.textContent='한 번 더 누르면 모두 지웁니다';return;}log=[];LS('log',log);logs();}},'기록 지우기')]:[]));}
 function tab(t){for(const k of['talk','ph','log','set'])$('p-'+k).hidden=k!==t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(t==='log')logs();if(t==='ph')phr();if(t==='set')setup();}
 /* ---------- 준비 ---------- */
 let has=null;const NEEDH=IOS&&!navigator.standalone,loadAud=()=>{if(WEB&&!AUD&&ED!=='en')fetch('engine/aud.json').then(r=>r.ok?r.json():null).then(j=>{AUD=j;}).catch(()=>{});};loadAud();
 let dl=null;const gb=n=>(n/1e9).toFixed(2)+'GB',TOT=FILES.reduce((a,f)=>a+f.size,0)+EN.reduce((a,p)=>a+ENG[p][1],0);
 function voices(){for(const[id,h]of[['o-vz',OL[S.other].h],['o-vk','ko-KR']]){const m=$(id),n=h.slice(0,2),l=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>x.lang.toLowerCase().slice(0,2)===n||(h==='zh-HK'&&/^yue/.test(x.lang)));const b=voice(h);m.replaceChildren(...(l.length?l.map(x=>el('option',{value:x.voiceURI},x.name.replace(/\s*\(.*?\)/g,'')+' '+x.lang.slice(3)+(x.localService?'':' (인터넷 필요)'))):[el('option',{value:''},'음성 없음')]));if(b)m.value=b.voiceURI;m.onchange=()=>{const pv=speechSynthesis.getVoices().find(x=>x.voiceURI===m.value);$('vo-w').hidden=!pv||pv.localService;S.vo[h]=m.value;LS('vo',S.vo);say(h==='ko-KR'?'안녕하세요. 이 목소리로 읽어 드려요.':h==='en-US'?'Hi, this is how I sound.':'你好，请问这附近有地铁站吗？',h);};}}
 async function setup(){voices();$('and').hidden=IOS;$('ioswarn').hidden=!NEEDH;$('ios').hidden=!NEEDH;$('dl-b').className=NEEDH?'sec':'pri';$('dl-b').textContent='엔진 내려받기 (약 '+(TOT/1e9).toFixed(1)+'GB)';if(!WEB||!navigator.storage?.getDirectory){$('dl-t').textContent='이 파일로는 여행 문장만 쓸 수 있습니다. 말하기 통역은 설치 주소를 크롬으로 열어 주세요.';$('dl-b').hidden=true;draw();return false;}
- if(dl)return false;const h=await have(),ok=h.every(Boolean)&&(await haveE()).every(Boolean);has=ok;draw();if(!ok){const he=await haveE(),got=FILES.reduce((a,f,i)=>a+(h[i]?f.size:0),0)+EN.reduce((a,p,i)=>a+(he[i]?ENG[p][1]:0),0);let pt=0;for(const[i,f]of FILES.entries())if(!h[i])try{pt+=Math.min(f.size,(await opfs(f.name)).size);}catch(_){}if(got+pt>1e6)$('dl-b').textContent='이어서 내려받기 (남은 약 '+Math.max(.01,(TOT-got-pt)/1e9).toFixed(TOT-got-pt<1e8?2:1)+'GB)';}$('dl-b').hidden=ok;$('del').hidden=!ok;$('dl-t').textContent=ok?'내려받았습니다. 이제 인터넷 없이 됩니다.'+(eng.k?' (문장 하나 '+(eng.ms/1000).toFixed(1)+'초, '+eng.k+')':''):'출발 전에 집 와이파이에서 한 번만 받습니다. 중간에 끊기면 다시 눌러 이어받습니다.';return ok;}
+ if(dl)return false;const h=await have(),he=await haveE(),ok=must(h,he);has=ok;plus=ED==='en'&&full2(h,he);draw();if(!ok||!full2(h,he)){const got=FILES.reduce((a,f,i)=>a+(h[i]?f.size:0),0)+EN.reduce((a,p,i)=>a+(he[i]?ENG[p][1]:0),0);let pt=0;for(const[i,f]of FILES.entries())if(!h[i])try{pt+=Math.min(f.size,(await opfs(f.name)).size);}catch(_){}if(got+pt>1e6)$('dl-b').textContent='이어서 내려받기 (남은 약 '+Math.max(.01,(TOT-got-pt)/1e9).toFixed(TOT-got-pt<1e8?2:1)+'GB)';}if(ok&&!full2(h,he)){$('dl-b').hidden=false;$('dl-b').textContent='더 정확한 영어 번역 엔진 받기 (약 0.6GB)';$('del').hidden=false;$('dl-t').textContent='지금도 인터넷 없이 됩니다. 집 와이파이에서 이 엔진까지 받으면 영어가 훨씬 자연스러워집니다.';return ok;}$('dl-b').hidden=ok;$('del').hidden=!ok;$('dl-t').textContent=ok?'내려받았습니다. 이제 인터넷 없이 됩니다.'+(eng.k?' (문장 하나 '+(eng.ms/1000).toFixed(1)+'초, '+eng.k+')':''):'출발 전에 집 와이파이에서 한 번만 받습니다. 중간에 끊기면 다시 눌러 이어받습니다.';return ok;}
 async function download(){navigator.storage.persist&&navigator.storage.persist().catch(()=>{});const q=await navigator.storage.estimate();const h=await have(),he=await haveE();let tight='';const got={};FILES.forEach((f,i)=>got[f.name]=h[i]?f.size:0);EN.forEach((p,i)=>got[p]=he[i]?ENG[p][1]:0);
  if(q.quota-q.usage<TOT-Object.values(got).reduce((a,b)=>a+b,0))tight=' 저장 공간이 모자라 보입니다. 멈추면 휴대폰을 비우고 다시 눌러 주세요.';
  $('dl-b').disabled=true;$('dl-p').hidden=false;const show=x=>{const n=Object.values(got).reduce((a,b)=>a+b,0);$('dl-p').value=n/TOT;$('dl-t').textContent=(x||'받는 중입니다. 화면을 켜 두세요.')+' '+gb(n)+' / '+gb(TOT)+tight;};show();let lock;try{lock=await navigator.wakeLock.request('screen');}catch(_){}
  try{for(const[i,p]of EN.entries()){if(he[i])continue;await getE(p,m=>show('연결이 끊겨 다시 잇는 중입니다('+m+').'));got[p]=ENG[p][1];show();}
   loadAud();for(const[i,f]of FILES.entries()){if(h[i])continue;await new Promise((ok,no)=>{dl=new Worker('engine/dl.js');dl.onmessage=e=>{const m=e.data;if(m.op==='p'){got[f.name]=m.at;show();}else if(m.op==='retry')show('연결이 끊겨 다시 잇는 중입니다('+(m.msg||'')+').');else if(m.op==='done'){got[f.name]=f.size;show();ok();}else no(new Error(m.msg));};dl.onerror=e=>no(new Error(e.message));dl.postMessage({name:f.name,url:f.url,size:f.size});});dl.terminate();}
-  dl=null;$('dl-p').hidden=true;await setup();loadAll();}catch(x){dl&&dl.terminate();dl=null;$('dl-t').textContent='멈췄습니다: '+x.message+'. 다시 누르면 이어받습니다.';}
+  dl=null;$('dl-p').hidden=true;if(ready){location.reload();return;}await setup();loadAll();}catch(x){dl&&dl.terminate();dl=null;$('dl-t').textContent='멈췄습니다: '+x.message+'. 다시 누르면 이어받습니다.';}
  $('dl-b').disabled=false;lock&&lock.release();}
 async function check(){const r=$('chk-r'),l=[];const add=(ok,t)=>{l.push([ok,t]);r.replaceChildren(...l.map(([o,x])=>el('p',{},(o?'됨: ':'확인 필요: ')+x)));};
  add(!navigator.onLine,navigator.onLine?'지금 인터넷이 켜져 있습니다. 비행기 모드에서 한 번 더 점검하세요.':'인터넷이 꺼진 상태에서 열렸습니다.');
  const sw=!!navigator.serviceWorker?.controller;add(sw,sw?'앱이 휴대폰에 저장됨':'앱 저장이 안 끝났습니다. 한 번 새로 고침하세요.');
- const h=WEB&&(await have()).every(Boolean)&&(await haveE()).every(Boolean);add(h,h?'통역 엔진이 휴대폰에 있음':'통역 엔진을 내려받으세요.');if(IOS)add(!!navigator.standalone,navigator.standalone?'홈 화면 앱으로 열림':'홈 화면 아이콘으로 열어야 저장한 엔진이 지워지지 않습니다.');
+ const h=WEB&&must(await have(),await haveE());add(h,h?'통역 엔진이 휴대폰에 있음':'통역 엔진을 내려받으세요.');if(h&&ED==='en'){if(!ready)await loadAll();add(!!LLM?.pl,LLM?.pl?'정확한 영어 번역 엔진으로 작동 중':plus?'가벼운 영어 번역 엔진으로 작동 중(정확한 엔진이 이 휴대폰에서 버겁습니다)':'더 정확한 영어 번역 엔진을 아직 안 받았습니다. 위에서 받으세요.');}if(IOS)add(!!navigator.standalone,navigator.standalone?'홈 화면 앱으로 열림':'홈 화면 아이콘으로 열어야 저장한 엔진이 지워지지 않습니다.');
  if(h&&!ready)await loadAll();if(ready){if(!on)await listen();const t=mic&&mic.getAudioTracks()[0];if(t){const g=t.getSettings();add(true,'마이크: '+(t.label||'기본')+', 소리 처리 '+(g.echoCancellation?'통화용':'일반')+', '+ac.sampleRate+'Hz');add(ear(),ear()?'이어폰 연결을 알아봄. 상대 말이 한국어 소리로 나옵니다.':'이어폰이 안 보입니다. 글자로만 나옵니다. 이어폰을 꽂았다면 통역 화면의 "이어폰 끔"을 눌러 켜세요.');}}if(LLM){const t=performance.now(),x=await queue(()=>gen('내일 아침 여덟 시에 택시를 불러 주세요.','ko',S.other==='en'?'en':'zh')).catch(()=>'');add(!!x,'통역 시험 '+((performance.now()-t)/1000).toFixed(1)+'초: '+x);}
  const z=voice(OL[S.other].h);add(!!z,z?'상대 말 음성 있음. 지금 들리는지 확인하세요.':'휴대폰에 '+(S.other==='yue'?'광둥어':S.other==='en'?'영어':'중국어')+' 음성이 없습니다. '+(IOS?'설정, 손쉬운 사용, 읽기 및 말하기, 음성':'설정, 일반, 글자 읽어주기(TTS)')+'에서 음성 데이터를 설치하세요. 없어도 글자는 크게 나옵니다.');if(z)say(S.other==='en'?'Hello':'你好，很高兴见到您。',OL[S.other].h);}
 /* ---------- 시작 ---------- */
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('b-off').onclick=()=>stop();$('b-stop').onclick=()=>{stopSay();draw();};$('b-can').onclick=cancel;$('b-new').onclick=fresh;$('b-ear').onclick=()=>{prime();earM=!ear();if(!earM)stopSay();note(earM?'이어폰으로 한국어 통역을 읽어 줍니다. 이어폰이 없으면 끄세요.':'소리 없이 글자로만 보여 줍니다.',0);};$('mtre').onclick=$('lite-b').onclick=()=>{LS('mtbad',false);LS('mtfail',0);location.reload();};
+$('sit').append(...(ED==='en'?[['택시, 지하철','이동'],['식당','식당'],['쇼핑, 관람','쇼핑, 관람'],['호텔','호텔'],['공항','공항, 입국'],['급할 때','아플 때, 급할 때']]:[['택시, 이동','이동'],['식당','식당'],['쇼핑','쇼핑'],['호텔','호텔'],['국경, 배','국경, 배'],['급할 때','아플 때, 급할 때']]).map(([n,k])=>el('button',{className:'chip'+(n==='급할 때'?' sos':''),on:()=>{cat=k;$('q').value='';tab('ph');}},n)));
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('b-off').onclick=()=>stop();$('b-stop').onclick=()=>{stopSay();draw();};$('b-can').onclick=cancel;$('b-new').onclick=fresh;$('b-ear').onclick=()=>{prime();earM=!ear();if(!earM)stopSay();note(earM?'이어폰으로 한국어 통역을 읽어 줍니다. 이어폰이 없으면 끄세요.':'소리 없이 글자로만 보여 줍니다.',0);};$('mtre').onclick=$('lite-b').onclick=()=>{if(ED==='en'&&LLM&&!plus){tab('set');$('dl-b').scrollIntoView();return;}LS('plbad',false);LS('plfail',0);LS('pltry',false);LS('mtbad',false);LS('mtfail',0);location.reload();};
 $('b-spk').onclick=()=>{LS('spk',S.spk=!S.spk);note(S.spk?'내 말을 통역해 휴대폰 소리로 들려줍니다.':'내 말은 글자로만 보여 줍니다.',0);};$('b-flip').onclick=()=>{S.flip=!S.flip;LS('flip',S.flip);draw();};$('b-typ').onclick=()=>{typing($('typ').hidden);if(!$('typ').hidden)$('ti').focus();};
 $('typ').onsubmit=e=>{e.preventDefault();const t=$('ti').value.trim();if(!t)return;const who=/[가-힣]/.test(t)?'me':'you';if(!ready&&!(who==='me'&&match(t,ALL))){$('i-me').className='info w';$('i-me').textContent='통역 엔진이 아직 준비되지 않았습니다.';return;}$('ti').value='';$('ti').blur();interpret(t,who);};
 $('q').oninput=phr;$('dl-b').onclick=download;$('chk').onclick=check;$('del').onclick=async()=>{if($('del').dataset.c!=='1'){$('del').dataset.c='1';$('del').textContent='한 번 더 누르면 '+gb(TOT)+'를 지웁니다';return;}on&&stop();try{LLM&&await LLM.exit();}catch(_){}asr&&asr.terminate();vadW&&vadW.terminate();ready=false;const d=await navigator.storage.getDirectory();for(const f of FILES)for(const n of[f.name,f.name+'.part'])await d.removeEntry(n).catch(()=>{});await caches.delete('tr-eng');$('del').dataset.c='';$('del').textContent='엔진 지우기 (여행이 끝난 뒤)';setup();draw();};
@@ -442,7 +659,7 @@ if(ED==='en'){$('o-lang').replaceChildren(el('option',{value:'en'},'영어 (미�
 $('o-ed').value=ED;$('o-ed').onchange=e=>{LS('ed',e.target.value);on&&stop();location.reload();};
 {const ua=navigator.userAgent,k=/KAKAOTALK/i.test(ua)?'카카오톡':/NAVER\(inapp|NAVER\//i.test(ua)?'네이버 앱':/Instagram|FBAN|FBAV|Line\//i.test(ua)?'다른 앱':'';if(k){$('inapp').hidden=false;$('inapp-t').textContent=k+' 안에서 열려 있어 마이크와 내려받기가 안 될 수 있습니다. '+(IOS?'사파리로':'크롬으로')+' 여세요.';const u=location.origin+location.pathname;$('inapp-b').onclick=async()=>{if(!IOS){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';return;}if(k==='카카오톡'){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return;}try{await navigator.clipboard.writeText(u);$('inapp-b').textContent='복사했습니다. 사파리에 붙이세요';}catch(_){$('inapp-b').textContent=u;}};$('inapp-b').textContent=!IOS?'크롬으로 열기':k==='카카오톡'?'사파리로 열기':'주소 복사';}}
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false;});$('inst').onclick=()=>ip&&ip.prompt();
-addEventListener('pagehide',()=>LS('mttry',false));
+addEventListener('pagehide',()=>{LS('mttry',false);LS('pltry',false);});
 // 다른 앱을 보고 오면 마이크를 다시 켠다(10분 안). 못 켜면 알려 준다
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(on){away=Date.now();stop();}return;}if(!away)return;const q=Date.now()-away<6e5;away=0;if(!q){note('오래 비워 두어 듣기를 껐습니다. 통역 시작을 누르세요.',0,8000);return;}
  listen().then(()=>on&&note('다른 앱을 보는 동안 멈췄다가 다시 듣고 있습니다.',0,6000)).catch(()=>{});});

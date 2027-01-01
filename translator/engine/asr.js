@@ -51,6 +51,8 @@ async function handle(m){try{
  else if(m.op==='init'){ortInit(m);
   CM=m.cmvn;TOK=m.tokens;for(const k of['ko','zh','yue','en','ja'])IDX[k]=TOK.indexOf('<|'+k+'|>');
   sess=await ort.InferenceSession.create(new Uint8Array(m.model),{executionProviders:['wasm'],graphOptimizationLevel:'all',enableCpuMemArena:true});
+  // 엔진 안으로 복사가 끝난 원본(151MB)을 바로 비운다. 아이폰은 한 앱이 쓰는 메모리가 빠듯하다
+  try{m.model.transfer(0);}catch(_){}
   await rec(new Float32Array(16000),'auto');postMessage({op:'ready'});}
  else if(m.op==='rec'){const t=performance.now(),r=await rec(m.pcm,m.lang);postMessage({op:'rec',id:m.id,ms:performance.now()-t,...r});}
 }catch(x){postMessage({op:'err',id:m.id,msg:String(x&&x.stack||x)});}}

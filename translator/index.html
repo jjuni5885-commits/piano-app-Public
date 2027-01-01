@@ -94,7 +94,7 @@ progress{width:100%;height:14px;accent-color:var(--me)}
 </main>
 <nav role="tablist"><button role="tab" data-t="talk" aria-selected="true">통역</button><button role="tab" data-t="ph">여행 문장</button><button role="tab" data-t="log">기록</button><button role="tab" data-t="set">준비</button></nav>
 <div id="full" role="dialog" aria-modal="true" aria-label="크게 보기" hidden></div>
-<script>const ENG={"engine/asr.js": ["4dc1938e73fc700d", 58340], "engine/aud.json": ["e5beabe2710e4252", 2177282], "engine/cmvn.json": ["44e455d337799ff5", 23220], "engine/dl.js": ["cd97f78a36e8f6a9", 1681], "engine/mt.js": ["db9350fc37229e29", 2538], "engine/mt.wasm": ["95a2b58dd6773bf1", 5174294], "engine/mtglue.js": ["748b2418418a2ffc", 80474], "engine/ort-wasm-simd-threaded.mjs": ["30ed0b5cd1182ede", 24738], "engine/ort-wasm-simd-threaded.wasm": ["4b884c203b0fa48d", 14848852], "engine/silero.onnx": ["a4a068cd6cf1ea83", 2243022], "engine/tokens.json": ["0e5c79ba743175e7", 251841], "engine/wllama.js": ["2ecbe275d43cfcfb", 117737], "engine/wllama.wasm": ["4479bbad00e1d88b", 10126184]};let AUD=null;
+<script>const ENG={"engine/asr.js": ["bb32b56d06dce14d", 58509], "engine/aud.json": ["e5beabe2710e4252", 2177282], "engine/cmvn.json": ["44e455d337799ff5", 23220], "engine/dl.js": ["cd97f78a36e8f6a9", 1681], "engine/mt.js": ["db9350fc37229e29", 2538], "engine/mt.wasm": ["95a2b58dd6773bf1", 5174294], "engine/mtglue.js": ["748b2418418a2ffc", 80474], "engine/ort-wasm-simd-threaded.mjs": ["30ed0b5cd1182ede", 24738], "engine/ort-wasm-simd-threaded.wasm": ["4b884c203b0fa48d", 14848852], "engine/silero.onnx": ["a4a068cd6cf1ea83", 2243022], "engine/tokens.json": ["0e5c79ba743175e7", 251841], "engine/wllama.js": ["2ecbe275d43cfcfb", 117737], "engine/wllama.wasm": ["4479bbad00e1d88b", 10126184]};let AUD=null;
 // [한국어, 중국어(간체), 답 묶음]
 const PH={
 '기본':[
@@ -483,7 +483,7 @@ async function loadAll(){if(ready||loading)return;loading=true;const th=self.cro
 async function loadLLM(th){if(ED==='en'){
   // 켜다가, 또는 쓰다가 화면이 꺼진 일이 두 번 이어지면 가벼운 엔진으로 돌아간다
   if(LS('pltry')){LS('pltry',false);const n=(LS('plfail')||0)+1;LS('plfail',n);if(n>=2)LS('plbad',true);}
-  if(plus&&!LS('plbad'))try{LS('pltry',true);const{Wllama}=await import(abs('engine/wllama.js')),w=new Wllama({default:abs('engine/wllama.wasm')},{suppressNativeLog:true});await w.loadModel([await opfs(PLQ.name)],{n_ctx:512,n_threads:th,n_gpu_layers:0});LLM=w;LLM.pl=true;
+  if(plus&&!LS('plbad'))try{LS('pltry',true);const{Wllama}=await import(abs('engine/wllama.js')),w=new Wllama({default:abs('engine/wllama.wasm')},{suppressNativeLog:true});await w.loadModel([await opfs(PLQ.name)],{n_ctx:384,n_batch:128,n_ubatch:128,n_threads:th,n_gpu_layers:0});LLM=w;LLM.pl=true;
    await gen('화장실이 어디예요?','ko','en');const t=performance.now(),r=await gen('이 근처에 약국이 있어요?','ko','en');if(!/pharmac|drug/i.test(r))throw new Error('자체 시험 실패');eng={k:'정확한 엔진',ms:performance.now()-t};if(eng.ms>6000)throw new Error('너무 느림');plrun();return;
   }catch(x){console.warn('pl',x);LS('pltry',false);try{LLM&&await LLM.exit();}catch(_){}LLM=null;}
   const w=new Worker('engine/mt.js'),F={};for(const[n]of MTF.map(f=>[f.name.slice(3)])){const[k,x]=n.split('.');(F[k]??={})[x]=await(await opfs('mt_'+n)).arrayBuffer();}
@@ -638,7 +638,7 @@ async function download(){navigator.storage.persist&&navigator.storage.persist()
  $('dl-b').disabled=true;$('dl-p').hidden=false;const show=x=>{const n=Object.values(got).reduce((a,b)=>a+b,0);$('dl-p').value=n/TOT;$('dl-t').textContent=(x||'받는 중입니다. 화면을 켜 두세요.')+' '+gb(n)+' / '+gb(TOT)+tight;};show();let lock;try{lock=await navigator.wakeLock.request('screen');}catch(_){}
  try{for(const[i,p]of EN.entries()){if(he[i])continue;await getE(p,m=>show('연결이 끊겨 다시 잇는 중입니다('+m+').'));got[p]=ENG[p][1];show();}
   loadAud();for(const[i,f]of FILES.entries()){if(h[i])continue;await new Promise((ok,no)=>{dl=new Worker('engine/dl.js');dl.onmessage=e=>{const m=e.data;if(m.op==='p'){got[f.name]=m.at;show();}else if(m.op==='retry')show('연결이 끊겨 다시 잇는 중입니다('+(m.msg||'')+').');else if(m.op==='done'){got[f.name]=f.size;show();ok();}else no(new Error(m.msg));};dl.onerror=e=>no(new Error(e.message));dl.postMessage({name:f.name,url:f.url,size:f.size});});dl.terminate();}
-  dl=null;$('dl-p').hidden=true;if(ready){location.reload();return;}await setup();loadAll();}catch(x){dl&&dl.terminate();dl=null;$('dl-t').textContent='멈췄습니다: '+x.message+'. 다시 누르면 이어받습니다.';}
+  dl=null;$('dl-p').hidden=true;if(ready||ED==='en'){location.reload();return;}await setup();loadAll();}catch(x){dl&&dl.terminate();dl=null;$('dl-t').textContent='멈췄습니다: '+x.message+'. 다시 누르면 이어받습니다.';}
  $('dl-b').disabled=false;lock&&lock.release();}
 async function check(){const r=$('chk-r'),l=[];const add=(ok,t)=>{l.push([ok,t]);r.replaceChildren(...l.map(([o,x])=>el('p',{},(o?'됨: ':'확인 필요: ')+x)));};
  add(!navigator.onLine,navigator.onLine?'지금 인터넷이 켜져 있습니다. 비행기 모드에서 한 번 더 점검하세요.':'인터넷이 꺼진 상태에서 열렸습니다.');

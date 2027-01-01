@@ -3,6 +3,7 @@ onmessage=async e=>{const{name,url,size}=e.data;let h;try{
  const d=await navigator.storage.getDirectory(),f=await d.getFileHandle(name+'.part',{create:true});h=await f.createSyncAccessHandle();
  let at=h.getSize();if(at>size){h.truncate(0);at=0;}let fail=0;
  while(at<size){try{
+   if(at&&!/huggingface/.test(url)&&size<1e8){h.truncate(0);at=0;} // 압축해서 보내는 서버의 작은 파일은 이어받지 않고 처음부터
    const r=await fetch(url,{headers:at?{Range:'bytes='+at+'-'}:{},cache:'no-store'});
    if(r.status===200&&at){h.truncate(0);at=0;}else if(!r.ok)throw new Error('서버 응답 '+r.status);
    const rd=r.body.getReader();let last=0,fl=0;

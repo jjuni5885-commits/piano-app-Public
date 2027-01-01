@@ -1,0 +1,2 @@
+Translation models (ko-en, en-ko): Mozilla Firefox Translations models, MPL 2.0, https://github.com/mozilla/firefox-translations-models
+Engine: Bergamot translator, MPL 2.0, https://github.com/browsermt/bergamot-translator
